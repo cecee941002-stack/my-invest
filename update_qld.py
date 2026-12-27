@@ -70,7 +70,7 @@ def generate_ai_summary(api_key, year, month, ret_pct, is_ongoing):
 }}
 """.strip()
 
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key={api_key}"
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {
@@ -115,7 +115,7 @@ def main():
         fx_rate = existing.get("fx_rate", 1400.0)
 
     # 3. 기본 지표 계산
-    latest_date = qld.index[-1]
+    latest_date = qldindex[-1]
     latest_price = round(float(qld["Close"].iloc[-1]), 2)
     prev_close = round(float(qld["Close"].iloc[-2]), 2) if len(qld) > 1 else latest_price
     change = round(latest_price - prev_close, 2)
