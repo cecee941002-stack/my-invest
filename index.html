@@ -23,8 +23,7 @@
       --red-soft: #FFEBEE;
       --blue: #1E88E5;
       --blue-soft: #E3F2FD;
-      --green: #16A34A;
-      --green-soft: #DCFCE7;
+      --slate: #5C6BC0;
       --radius: 18px;
       --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     }
@@ -74,7 +73,7 @@
     }
     .card-title-row {
       display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 12px;
+      margin-bottom: 12px; gap: 8px;
     }
     .card-title { font-size: 15px; font-weight: 800; letter-spacing: -0.2px; }
     .card-sub { font-size: 12px; color: var(--sub); }
@@ -106,6 +105,39 @@
     .progress-fill { height: 100%; border-radius: 999px; background: var(--orange); transition: width 0.3s; }
     .ath-guide { font-size: 12px; color: var(--text); font-weight: 600; margin-top: 6px; }
     .ath-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* New QLD Chart Card */
+    .mode-toggle {
+      display: inline-flex; background: #F2F4F6; border-radius: 999px; padding: 3px; gap: 2px;
+    }
+    .mode-btn {
+      border: none; background: transparent; color: var(--sub);
+      font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
+      cursor: pointer; transition: all 0.15s;
+    }
+    .mode-btn.active { background: var(--orange); color: #fff; box-shadow: 0 2px 6px rgba(255, 107, 0, 0.25); }
+    .chart-readout {
+      min-height: 36px; margin-bottom: 4px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .chart-readout-main {
+      font-size: 14px; font-weight: 800; display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    }
+    .chart-readout-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .price-chart-box { width: 100%; user-select: none; -webkit-user-select: none; }
+    .period-row {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 10px;
+    }
+    .period-btn {
+      border: none; background: transparent; color: var(--sub);
+      font-size: 12px; font-weight: 700; padding: 7px 0; border-radius: 10px;
+      cursor: pointer; transition: all 0.15s;
+    }
+    .period-btn.active { background: #F2F4F6; color: var(--text); font-weight: 800; }
+    .compare-legend {
+      display: flex; justify-content: center; gap: 16px; margin-top: 6px;
+      font-size: 11px; font-weight: 700; color: var(--sub);
+    }
 
     /* CAGR Grid */
     .cagr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -346,6 +378,30 @@
         </div>
       </div>
 
+      <!-- 신규 QLD 차트 카드 -->
+      <div class="card" id="chartCard">
+        <div class="card-title-row">
+          <div class="card-title">QLD 차트</div>
+          <div class="mode-toggle">
+            <button class="mode-btn active" data-mode="price">주가($)</button>
+            <button class="mode-btn" data-mode="compare">QQQ 비교(%)</button>
+          </div>
+        </div>
+        <div class="chart-readout" id="chartReadout"></div>
+        <div class="price-chart-box" id="qldChartWrap"></div>
+        <div class="compare-legend" id="compareLegend" style="display:none;">
+          <span class="legend-item"><span class="legend-dot" style="background:var(--red)"></span>QLD (2배)</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--slate)"></span>QQQ (1배)</span>
+        </div>
+        <div class="period-row">
+          <button class="period-btn" data-period="1w">1주</button>
+          <button class="period-btn" data-period="3m">3달</button>
+          <button class="period-btn active" data-period="1y">1년</button>
+          <button class="period-btn" data-period="5y">5년</button>
+          <button class="period-btn" data-period="all">전체</button>
+        </div>
+      </div>
+
       <div class="card">
         <div class="card-title-row">
           <div class="card-title">장기 성과 요약 (2006~현재)</div>
@@ -543,7 +599,6 @@
         <div id="recordList"></div>
       </div>
 
-      <!-- 계산기 2종 -->
       <div class="card">
         <button class="accordion-btn" id="toggleWaterCalc" style="margin-top:0;">
           <span>물타기(추가 매수) 평단가 계산기</span>
@@ -634,14 +689,14 @@
     const FALLBACK_DATA = {
       updated_at: "샘플 데이터",
       latest_trade_date: "2026-12-26",
-      price: 118.42,
-      prev_close: 115.59,
-      change: 2.83,
-      change_pct: 2.45,
-      ath: 124.5,
-      ath_date: "2026-11-12",
-      drawdown_from_ath: -4.88,
-      fx_rate: 1410.0,
+      price: 77.81,
+      prev_close: 77.05,
+      change: 0.76,
+      change_pct: 0.99,
+      ath: 100.58,
+      ath_date: "2026-10-06",
+      drawdown_from_ath: -22.64,
+      fx_rate: 1332.8,
       cagr_all: 23.8,
       cagr_10y: 30.4,
       all_time_mdd: -83.1,
@@ -669,19 +724,22 @@
         { year: 2023, return_pct: 112.4, mdd_pct: -19.8 },
         { year: 2024, return_pct: 48.6, mdd_pct: -25.1 },
         { year: 2025, return_pct: 31.2, mdd_pct: -22.3 },
-        { year: 2026, return_pct: 24.5, mdd_pct: -16.4 }
+        { year: 2026, return_pct: 10.8, mdd_pct: -37.0 }
       ],
       monthly_data: {
-        "2026": { year_return: 24.5, avg_month: 2.0, mdd: -16.4, months: { "1": { ret: 4.1, tags: ["#AI반도체", "#실적기대"], summary: "빅테크 실적 기대감으로 상승 출발했습니다.", is_ongoing: false } } }
+        "2026": { year_return: 10.8, avg_month: 1.7, mdd: -37.0, months: { "12": { ret: 6.3, tags: ["#QLD", "#나스닥100"], summary: "샘플 데이터입니다.", is_ongoing: true } } }
       }
     };
 
     const STORE_KEY = "my_invest_qld_records_v1";
     const GOAL_KEY = "my_invest_qld_goal_v1";
+    const PERIOD_LABELS = { "1w": "최근 1주", "3m": "최근 3달", "1y": "최근 1년", "5y": "최근 5년", "all": "전체 기간" };
 
     let appData = FALLBACK_DATA;
     let records = JSON.parse(localStorage.getItem(STORE_KEY) || "[]");
     let goalKrw = Number(localStorage.getItem(GOAL_KEY) || "100000000");
+    let chartMode = "price";
+    let chartPeriod = "1y";
 
     const $ = (id) => document.getElementById(id);
 
@@ -708,6 +766,13 @@
       return `${num > 0 ? "+" : ""}${num.toFixed(1)}%`;
     }
 
+    function fmtChartPct(v) {
+      const num = Number(v || 0);
+      const sign = num > 0 ? "+" : "";
+      if (Math.abs(num) >= 1000) return `${sign}${fmtNum(Math.round(num))}%`;
+      return `${sign}${num.toFixed(1)}%`;
+    }
+
     function escapeHtml(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
@@ -731,12 +796,10 @@
     }
 
     function initUI() {
-      // Header & Settings Info
       $("statusDate").textContent = appData.latest_trade_date || "자동 갱신";
       $("infoUpdatedAt").textContent = appData.updated_at || "-";
       $("infoTradeDate").textContent = appData.latest_trade_date || "-";
 
-      // Defaults for inputs based on live data
       const fx = Number(appData.fx_rate || 1400);
       $("simFx").value = Math.min(1700, Math.max(1100, Math.round(fx / 10) * 10));
       $("simRate").value = Math.min(35, Math.max(5, Number(appData.cagr_all || 23.8)));
@@ -747,6 +810,7 @@
       $("taxPrice").value = appData.price;
 
       renderAnalysis();
+      renderChart();
       renderSimulator();
       renderPortfolio();
     }
@@ -769,7 +833,6 @@
       chgEl.textContent = `${isUp ? "▲" : "▼"} ${isUp ? "+" : ""}${chgPct.toFixed(2)}% (${isUp ? "+" : ""}$${Math.abs(chg).toFixed(2)})`;
       $("priceKrw").textContent = `원화 환산 약 ${fmtNum(Math.round(p * fx))}원`;
 
-      // ATH & Buy Guide
       const ddBadge = $("athDdBadge");
       ddBadge.textContent = `${dd.toFixed(1)}%`;
       ddBadge.className = `ath-badge ${dd > -10 ? "near" : ""}`;
@@ -785,14 +848,12 @@
       $("athGuide").textContent = guide;
       $("athMeta").textContent = `역대 전고점 $${fmtNum(ath, 2)} (${appData.ath_date || "-"})`;
 
-      // CAGR Summary
       $("historySpan").textContent = `${appData.years_count || 20.5}년 데이터`;
       $("cagrAll").textContent = fmtSignedPct(appData.cagr_all);
       $("cagr10y").textContent = fmtSignedPct(appData.cagr_10y);
       $("posYearsInfo").textContent = `상승 연도 ${appData.positive_years || 0} / ${appData.total_years || 0}년`;
       $("allTimeMddInfo").textContent = `역대 최대낙폭 ${Number(appData.all_time_mdd || 0).toFixed(1)}%`;
 
-      // Year Select Dropdown (Descending, auto-includes 2027, 2028...)
       const years = Object.keys(appData.monthly_data || {}).sort((a, b) => Number(b) - Number(a));
       const sel = $("yearSelect");
       const prevSel = sel.value;
@@ -801,6 +862,289 @@
       else if (years.length) sel.value = years[0];
 
       renderMonthlyGrid(sel.value);
+    }
+
+    // --- NEW: INTERACTIVE QLD / QQQ CHART ---
+    function renderChart() {
+      const wrap = $("qldChartWrap");
+      const readout = $("chartReadout");
+      const legend = $("compareLegend");
+      const series = appData.chart_data?.[chartPeriod];
+
+      if (!Array.isArray(series) || series.length < 2) {
+        legend.style.display = "none";
+        readout.innerHTML = `<div class="chart-readout-sub">차트 데이터를 준비 중입니다.</div>`;
+        wrap.innerHTML = `<div class="empty-msg">GitHub Actions에서 <strong>Run workflow</strong>를 한 번 실행하면<br/>QLD · QQQ 기간별 차트가 표시됩니다.</div>`;
+        return;
+      }
+
+      if (chartMode === "compare") {
+        const valid = series.filter((pt) => pt[1] > 0 && pt[2] > 0);
+        if (valid.length < 2) {
+          legend.style.display = "none";
+          readout.innerHTML = `<div class="chart-readout-sub">QQQ 비교 데이터를 찾을 수 없습니다.</div>`;
+          wrap.innerHTML = `<div class="empty-msg">QQQ 비교 데이터가 아직 수집되지 않았습니다.</div>`;
+          return;
+        }
+        legend.style.display = "flex";
+        renderCompareChart(valid);
+      } else {
+        legend.style.display = "none";
+        renderPriceChart(series);
+      }
+    }
+
+    function renderPriceChart(series) {
+      const w = 360, h = 195;
+      const padL = 12, padR = 12, padT = 28, padB = 26;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+
+      const prices = series.map((pt) => Number(pt[1]));
+      const firstP = prices[0];
+      const lastP = prices[prices.length - 1];
+      const periodPct = firstP > 0 ? ((lastP / firstP) - 1) * 100 : 0;
+      const isUp = periodPct >= 0;
+      const lineColor = isUp ? "#E53935" : "#1E88E5";
+
+      let minIdx = 0, maxIdx = 0;
+      for (let i = 1; i < prices.length; i++) {
+        if (prices[i] < prices[minIdx]) minIdx = i;
+        if (prices[i] > prices[maxIdx]) maxIdx = i;
+      }
+
+      const st = getPortfolioStats();
+      const avgUsd = st.totalShares > 0 ? st.avgUsd : 0;
+
+      let minY = prices[minIdx];
+      let maxY = prices[maxIdx];
+      const includeAvg = avgUsd > 0 && Math.abs(avgUsd - lastP) / Math.max(lastP, 1) <= 0.45;
+      if (includeAvg) {
+        minY = Math.min(minY, avgUsd);
+        maxY = Math.max(maxY, avgUsd);
+      }
+      const span = Math.max(maxY - minY, maxY * 0.02, 0.5);
+      minY -= span * 0.08;
+      maxY += span * 0.08;
+
+      const xPos = (i) => padL + (i / (series.length - 1)) * plotW;
+      const yPos = (v) => padT + plotH - ((v - minY) / (maxY - minY)) * plotH;
+
+      const pts = series.map((pt, i) => `${xPos(i).toFixed(1)},${yPos(pt[1]).toFixed(1)}`).join(" ");
+      const areaPts = `${xPos(0).toFixed(1)},${(padT + plotH).toFixed(1)} ${pts} ${xPos(series.length - 1).toFixed(1)},${(padT + plotH).toFixed(1)}`;
+
+      const maxX = xPos(maxIdx), maxYPos = yPos(prices[maxIdx]);
+      const minX = xPos(minIdx), minYPos = yPos(prices[minIdx]);
+      const maxAnchor = maxX < 72 ? "start" : maxX > w - 72 ? "end" : "middle";
+      const minAnchor = minX < 72 ? "start" : minX > w - 72 ? "end" : "middle";
+
+      let avgSvg = "";
+      if (avgUsd > 0 && avgUsd >= minY && avgUsd <= maxY) {
+        const ay = yPos(avgUsd);
+        const pillW = 108;
+        const pillX = w - padR - pillW;
+        avgSvg = `
+          <line x1="${padL}" y1="${ay.toFixed(1)}" x2="${w - padR}" y2="${ay.toFixed(1)}" stroke="#FF6B00" stroke-width="1.4" stroke-dasharray="4,3" />
+          <rect x="${pillX}" y="${(ay - 10).toFixed(1)}" width="${pillW}" height="19" rx="9.5" fill="#FF6B00" />
+          <text x="${(pillX + pillW / 2).toFixed(1)}" y="${(ay + 3).toFixed(1)}" text-anchor="middle" font-size="10" fill="#FFFFFF" font-weight="800">내 평단가 $${fmtNum(avgUsd, 2)}</text>
+        `;
+      }
+
+      const defaultReadout = () => {
+        const diffSign = lastP >= firstP ? "+" : "-";
+        const diffUsd = Math.abs(lastP - firstP).toFixed(2);
+        $("chartReadout").innerHTML = `
+          <div class="chart-readout-main">
+            <span>${PERIOD_LABELS[chartPeriod]}</span>
+            <span class="${isUp ? "up" : "down"}">${fmtChartPct(periodPct)} (${diffSign}$${diffUsd})</span>
+          </div>
+          <div class="chart-readout-sub">그래프를 터치하거나 좌우로 밀면 날짜별 종가를 볼 수 있어요</div>
+        `;
+      };
+      defaultReadout();
+
+      $("qldChartWrap").innerHTML = `
+        <svg id="activeChartSvg" viewBox="0 0 ${w} ${h}" width="100%" height="auto" style="display:block;touch-action:pan-y;cursor:crosshair;">
+          <defs>
+            <linearGradient id="priceAreaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${lineColor}" stop-opacity="0.18"/>
+              <stop offset="100%" stop-color="${lineColor}" stop-opacity="0.01"/>
+            </linearGradient>
+          </defs>
+          <polygon points="${areaPts}" fill="url(#priceAreaGrad)" />
+          <polyline points="${pts}" fill="none" stroke="${lineColor}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+          ${avgSvg}
+          <circle cx="${maxX.toFixed(1)}" cy="${maxYPos.toFixed(1)}" r="3.5" fill="${lineColor}" stroke="#fff" stroke-width="1.5" />
+          <text x="${maxX.toFixed(1)}" y="${Math.max(13, maxYPos - 9).toFixed(1)}" text-anchor="${maxAnchor}" font-size="10.5" fill="#4E5968" font-weight="700">최고 $${fmtNum(prices[maxIdx], 2)}</text>
+          <circle cx="${minX.toFixed(1)}" cy="${minYPos.toFixed(1)}" r="3.5" fill="${lineColor}" stroke="#fff" stroke-width="1.5" />
+          <text x="${minX.toFixed(1)}" y="${Math.min(h - 6, minYPos + 16).toFixed(1)}" text-anchor="${minAnchor}" font-size="10.5" fill="#4E5968" font-weight="700">최저 $${fmtNum(prices[minIdx], 2)}</text>
+          <line id="scrubLine" x1="0" y1="${padT}" x2="0" y2="${padT + plotH}" stroke="#8B95A1" stroke-width="1" stroke-dasharray="3,2" style="display:none;" />
+          <circle id="scrubDot1" cx="0" cy="0" r="5" fill="${lineColor}" stroke="#fff" stroke-width="2" style="display:none;" />
+        </svg>
+      `;
+
+      bindChartScrub(series, w, padL, plotW, (idx) => {
+        const pt = series[idx];
+        const x = xPos(idx);
+        const y = yPos(pt[1]);
+        const line = $("scrubLine");
+        const dot = $("scrubDot1");
+        if (line && dot) {
+          line.setAttribute("x1", x.toFixed(1));
+          line.setAttribute("x2", x.toFixed(1));
+          line.style.display = "block";
+          dot.setAttribute("cx", x.toFixed(1));
+          dot.setAttribute("cy", y.toFixed(1));
+          dot.style.display = "block";
+        }
+        const fx = Number(appData.fx_rate || 1400);
+        const pctFromStart = firstP > 0 ? ((pt[1] / firstP) - 1) * 100 : 0;
+        $("chartReadout").innerHTML = `
+          <div class="chart-readout-main">
+            <span>${pt[0]}</span>
+            <span>$${fmtNum(pt[1], 2)}</span>
+            <span class="${pctFromStart >= 0 ? "up" : "down"}">${fmtChartPct(pctFromStart)}</span>
+          </div>
+          <div class="chart-readout-sub">현재 환율 기준 약 ${fmtNum(Math.round(pt[1] * fx))}원${avgUsd > 0 ? ` · 내 평단가 대비 ${fmtSignedPct(((pt[1] / avgUsd) - 1) * 100)}` : ""}</div>
+        `;
+      }, defaultReadout);
+    }
+
+    function renderCompareChart(series) {
+      const w = 360, h = 198;
+      const padL = 10, padR = 54, padT = 18, padB = 26;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+
+      const baseQld = Number(series[0][1]);
+      const baseQqq = Number(series[0][2]);
+      const qldRets = series.map((pt) => ((Number(pt[1]) / baseQld) - 1) * 100);
+      const qqqRets = series.map((pt) => ((Number(pt[2]) / baseQqq) - 1) * 100);
+
+      const lastQld = qldRets[qldRets.length - 1];
+      const lastQqq = qqqRets[qqqRets.length - 1];
+
+      let minY = Math.min(0, ...qldRets, ...qqqRets);
+      let maxY = Math.max(0, ...qldRets, ...qqqRets);
+      const span = Math.max(maxY - minY, 4);
+      minY -= span * 0.08;
+      maxY += span * 0.08;
+
+      const xPos = (i) => padL + (i / (series.length - 1)) * plotW;
+      const yPos = (v) => padT + plotH - ((v - minY) / (maxY - minY)) * plotH;
+
+      const qldPts = qldRets.map((v, i) => `${xPos(i).toFixed(1)},${yPos(v).toFixed(1)}`).join(" ");
+      const qqqPts = qqqRets.map((v, i) => `${xPos(i).toFixed(1)},${yPos(v).toFixed(1)}`).join(" ");
+      const zeroY = yPos(0);
+
+      let qldEndY = yPos(lastQld);
+      let qqqEndY = yPos(lastQqq);
+      if (Math.abs(qldEndY - qqqEndY) < 13) {
+        if (qldEndY <= qqqEndY) {
+          qldEndY -= 6;
+          qqqEndY += 7;
+        } else {
+          qqqEndY -= 6;
+          qldEndY += 7;
+        }
+      }
+
+      const midIdx = Math.floor(series.length / 2);
+      const shortDate = (ds) => ds.slice(2, 7).replace("-", ".");
+
+      const defaultReadout = () => {
+        $("chartReadout").innerHTML = `
+          <div class="chart-readout-main">
+            <span>QLD <strong class="${lastQld >= 0 ? "up" : "down"}">${fmtChartPct(lastQld)}</strong></span>
+            <span>QQQ <strong style="color:var(--slate);">${fmtChartPct(lastQqq)}</strong></span>
+          </div>
+          <div class="chart-readout-sub">${PERIOD_LABELS[chartPeriod]} 누적 수익률 비교 (시작점 0% 기준)</div>
+        `;
+      };
+      defaultReadout();
+
+      $("qldChartWrap").innerHTML = `
+        <svg id="activeChartSvg" viewBox="0 0 ${w} ${h}" width="100%" height="auto" style="display:block;touch-action:pan-y;cursor:crosshair;">
+          <line x1="${padL}" y1="${zeroY.toFixed(1)}" x2="${w - padR}" y2="${zeroY.toFixed(1)}" stroke="#D1D6DB" stroke-width="1.2" stroke-dasharray="3,3" />
+          <text x="${w - padR + 6}" y="${(zeroY + 3.5).toFixed(1)}" font-size="10" fill="#8B95A1" font-weight="600">0%</text>
+          <polyline points="${qqqPts}" fill="none" stroke="#5C6BC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <polyline points="${qldPts}" fill="none" stroke="#E53935" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="${xPos(series.length - 1).toFixed(1)}" cy="${yPos(lastQqq).toFixed(1)}" r="3.5" fill="#5C6BC0" stroke="#fff" stroke-width="1.5" />
+          <circle cx="${xPos(series.length - 1).toFixed(1)}" cy="${yPos(lastQld).toFixed(1)}" r="3.8" fill="#E53935" stroke="#fff" stroke-width="1.5" />
+          <text x="${w - padR + 6}" y="${(qldEndY + 3.5).toFixed(1)}" font-size="10.5" fill="#E53935" font-weight="800">${fmtChartPct(lastQld)}</text>
+          <text x="${w - padR + 6}" y="${(qqqEndY + 3.5).toFixed(1)}" font-size="10.5" fill="#5C6BC0" font-weight="800">${fmtChartPct(lastQqq)}</text>
+          <text x="${padL}" y="${h - 6}" text-anchor="start" font-size="10" fill="#8B95A1" font-weight="600">${shortDate(series[0][0])}</text>
+          <text x="${xPos(midIdx).toFixed(1)}" y="${h - 6}" text-anchor="middle" font-size="10" fill="#8B95A1" font-weight="600">${shortDate(series[midIdx][0])}</text>
+          <text x="${w - padR}" y="${h - 6}" text-anchor="end" font-size="10" fill="#8B95A1" font-weight="600">${shortDate(series[series.length - 1][0])}</text>
+          <line id="scrubLine" x1="0" y1="${padT}" x2="0" y2="${padT + plotH}" stroke="#8B95A1" stroke-width="1" stroke-dasharray="3,2" style="display:none;" />
+          <circle id="scrubDot1" cx="0" cy="0" r="4.8" fill="#E53935" stroke="#fff" stroke-width="2" style="display:none;" />
+          <circle id="scrubDot2" cx="0" cy="0" r="4.5" fill="#5C6BC0" stroke="#fff" stroke-width="2" style="display:none;" />
+        </svg>
+      `;
+
+      bindChartScrub(series, w, padL, plotW, (idx) => {
+        const x = xPos(idx);
+        const y1 = yPos(qldRets[idx]);
+        const y2 = yPos(qqqRets[idx]);
+        const line = $("scrubLine");
+        const dot1 = $("scrubDot1");
+        const dot2 = $("scrubDot2");
+        if (line && dot1 && dot2) {
+          line.setAttribute("x1", x.toFixed(1));
+          line.setAttribute("x2", x.toFixed(1));
+          line.style.display = "block";
+          dot1.setAttribute("cx", x.toFixed(1));
+          dot1.setAttribute("cy", y1.toFixed(1));
+          dot1.style.display = "block";
+          dot2.setAttribute("cx", x.toFixed(1));
+          dot2.setAttribute("cy", y2.toFixed(1));
+          dot2.style.display = "block";
+        }
+        const diff = qldRets[idx] - qqqRets[idx];
+        $("chartReadout").innerHTML = `
+          <div class="chart-readout-main">
+            <span>${series[idx][0]}</span>
+            <span class="up">QLD ${fmtChartPct(qldRets[idx])}</span>
+            <span style="color:var(--slate);">QQQ ${fmtChartPct(qqqRets[idx])}</span>
+          </div>
+          <div class="chart-readout-sub">QLD vs QQQ 격차 ${diff >= 0 ? "+" : ""}${diff.toFixed(1)}%p</div>
+        `;
+      }, defaultReadout);
+    }
+
+    function bindChartScrub(series, svgW, padL, plotW, onSelect, onReset) {
+      const svg = $("activeChartSvg");
+      if (!svg) return;
+      let dragging = false;
+
+      const pick = (clientX) => {
+        const rect = svg.getBoundingClientRect();
+        if (!rect.width) return;
+        const relX = ((clientX - rect.left) / rect.width) * svgW;
+        const ratio = Math.max(0, Math.min(1, (relX - padL) / plotW));
+        const idx = Math.round(ratio * (series.length - 1));
+        onSelect(idx);
+      };
+
+      const reset = () => {
+        dragging = false;
+        ["scrubLine", "scrubDot1", "scrubDot2"].forEach((id) => {
+          const el = $(id);
+          if (el) el.style.display = "none";
+        });
+        onReset();
+      };
+
+      svg.addEventListener("pointerdown", (e) => {
+        dragging = true;
+        pick(e.clientX);
+      });
+      svg.addEventListener("pointermove", (e) => {
+        if (dragging || e.pointerType === "mouse") pick(e.clientX);
+      });
+      svg.addEventListener("pointerup", reset);
+      svg.addEventListener("pointercancel", reset);
+      svg.addEventListener("pointerleave", reset);
     }
 
     function renderMonthlyGrid(year) {
@@ -902,7 +1246,6 @@
       const fxFactor = targetFx / baseFx;
       const avgAnnualRate = Number($("simRate").value) / 100;
 
-      // Update labels
       $("simBanner").textContent = `QLD 전체 역사 (2006~현재) 기준 · 연평균 ${fmtSignedPct(appData.cagr_all)}`;
       $("seedValText").textContent = fmtKRWCompact(seed);
       $("monthlyValText").textContent = fmtKRWCompact(monthly);
@@ -911,7 +1254,6 @@
       $("fxSimValText").textContent = `${fmtNum(targetFx)}원`;
       $("rateSimValText").textContent = `${(avgAnnualRate * 100).toFixed(1)}%`;
 
-      // Average path (yearly points 0..years)
       const avgPath = [seed];
       let bal = seed;
       let principal = seed;
@@ -932,7 +1274,6 @@
         curMonthly *= (1 + incRate);
       }
 
-      // Historical rolling scenarios across all annual_returns
       const hist = (appData.annual_returns || []).map((x) => Number(x.return_pct) / 100);
       const histYears = (appData.annual_returns || []).map((x) => x.year);
       let minPath = avgPath.slice();
@@ -1016,7 +1357,6 @@
         maxPath.map((v, i) => `${xPos(i).toFixed(1)},${yPos(v).toFixed(1)}`).join(" ") + " " +
         minPath.slice().reverse().map((v, idx) => `${xPos(years - idx).toFixed(1)},${yPos(v).toFixed(1)}`).join(" ");
 
-      // X ticks
       const ticks = [0, Math.round(years / 2), years];
       let gridSvg = "";
       [0.25, 0.5, 0.75, 1].forEach((r) => {
@@ -1027,7 +1367,6 @@
         gridSvg += `<text x="${xPos(t).toFixed(1)}" y="${h - 6}" text-anchor="middle" font-size="10" fill="#8B95A1" font-weight="600">${t}년</text>`;
       });
 
-      // Goal marker
       let goalSvg = "";
       if (goalMonth !== null && goalMonth > 0 && goalMonth <= years * 12) {
         const gx = xPos(goalMonth / 12);
@@ -1109,13 +1448,11 @@
       $("portAvgUsd").textContent = `$${fmtNum(st.avgUsd, 2)}`;
       $("portPrincipal").textContent = `${fmtNum(Math.round(st.totalKrwCost))}원`;
 
-      // Goal progress
       const gPct = goalKrw > 0 ? Math.min(100, (st.evalKrw / goalKrw) * 100) : 0;
       $("goalPctText").textContent = `${gPct.toFixed(1)}%`;
       $("goalTargetText").textContent = `목표 ${fmtKRWCompact(goalKrw)}`;
       $("goalBar").style.width = `${gPct}%`;
 
-      // Record list
       $("recCountText").textContent = `${records.length}건`;
       const list = $("recordList");
       if (!records.length) {
@@ -1137,6 +1474,7 @@
             records.splice(Number(btn.dataset.idx), 1);
             localStorage.setItem(STORE_KEY, JSON.stringify(records));
             renderPortfolio();
+            renderChart();
           });
         });
       }
@@ -1197,6 +1535,24 @@
       });
     });
 
+    document.querySelectorAll(".mode-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".mode-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        chartMode = btn.dataset.mode;
+        renderChart();
+      });
+    });
+
+    document.querySelectorAll(".period-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".period-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        chartPeriod = btn.dataset.period;
+        renderChart();
+      });
+    });
+
     $("yearSelect").addEventListener("change", (e) => renderMonthlyGrid(e.target.value));
 
     ["simSeed", "simMonthly", "simYears", "simTaxToggle", "simInc", "simFx", "simRate"].forEach((id) => {
@@ -1236,6 +1592,7 @@
       localStorage.setItem(STORE_KEY, JSON.stringify(records));
       $("recShares").value = "";
       renderPortfolio();
+      renderChart();
     });
 
     $("editGoalBtn").addEventListener("click", () => {
@@ -1252,7 +1609,6 @@
     ["waterPrice", "waterKrw"].forEach((id) => $(id).addEventListener("input", updateWaterCalc));
     ["taxShares", "taxPrice"].forEach((id) => $(id).addEventListener("input", updateTaxCalc));
 
-    // Modals
     const closeMonth = () => $("monthModal").classList.remove("open");
     $("closeMonthModal").addEventListener("click", closeMonth);
     $("confirmMonthModal").addEventListener("click", closeMonth);
@@ -1264,7 +1620,6 @@
     $("closeSettingsConfirm").addEventListener("click", closeSettings);
     $("settingsModal").addEventListener("click", (e) => { if (e.target === $("settingsModal")) closeSettings(); });
 
-    // Backup & Restore
     $("exportBackupBtn").addEventListener("click", () => {
       const payload = { records, goalKrw, exportedAt: new Date().toISOString() };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
@@ -1293,6 +1648,7 @@
             localStorage.setItem(GOAL_KEY, String(goalKrw));
           }
           renderPortfolio();
+          renderChart();
           runSimulation();
           alert("백업 데이터를 성공적으로 불러왔습니다.");
           closeSettings();
