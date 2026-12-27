@@ -1,0 +1,1756 @@
+{
+  "updated_at": "2026-12-27 12:41 KST",
+  "latest_trade_date": "2026-12-24",
+  "price": 77.81,
+  "prev_close": 77.05,
+  "change": 0.76,
+  "change_pct": 0.99,
+  "ath": 100.58,
+  "ath_date": "2026-10-06",
+  "drawdown_from_ath": -22.64,
+  "fx_rate": 1332.8,
+  "cagr_all": 23.8,
+  "cagr_10y": 30.4,
+  "all_time_mdd": -83.1,
+  "years_count": 20.5,
+  "positive_years": 18,
+  "total_years": 21,
+  "annual_returns": [
+    {
+      "year": 2006,
+      "return_pct": 19.4,
+      "mdd_pct": -16.5
+    },
+    {
+      "year": 2007,
+      "return_pct": 29.0,
+      "mdd_pct": -22.1
+    },
+    {
+      "year": 2008,
+      "return_pct": -72.9,
+      "mdd_pct": -78.6
+    },
+    {
+      "year": 2009,
+      "return_pct": 121.2,
+      "mdd_pct": -34.4
+    },
+    {
+      "year": 2010,
+      "return_pct": 36.9,
+      "mdd_pct": -30.3
+    },
+    {
+      "year": 2011,
+      "return_pct": 0.0,
+      "mdd_pct": -30.8
+    },
+    {
+      "year": 2012,
+      "return_pct": 34.8,
+      "mdd_pct": -22.4
+    },
+    {
+      "year": 2013,
+      "return_pct": 82.1,
+      "mdd_pct": -11.6
+    },
+    {
+      "year": 2014,
+      "return_pct": 37.6,
+      "mdd_pct": -16.1
+    },
+    {
+      "year": 2015,
+      "return_pct": 14.7,
+      "mdd_pct": -26.5
+    },
+    {
+      "year": 2016,
+      "return_pct": 10.0,
+      "mdd_pct": -23.5
+    },
+    {
+      "year": 2017,
+      "return_pct": 70.3,
+      "mdd_pct": -9.9
+    },
+    {
+      "year": 2018,
+      "return_pct": -8.3,
+      "mdd_pct": -42.5
+    },
+    {
+      "year": 2019,
+      "return_pct": 81.7,
+      "mdd_pct": -21.2
+    },
+    {
+      "year": 2020,
+      "return_pct": 88.9,
+      "mdd_pct": -51.7
+    },
+    {
+      "year": 2021,
+      "return_pct": 54.7,
+      "mdd_pct": -21.0
+    },
+    {
+      "year": 2022,
+      "return_pct": -60.5,
+      "mdd_pct": -63.1
+    },
+    {
+      "year": 2023,
+      "return_pct": 117.7,
+      "mdd_pct": -22.4
+    },
+    {
+      "year": 2024,
+      "return_pct": 42.8,
+      "mdd_pct": -26.2
+    },
+    {
+      "year": 2025,
+      "return_pct": 30.4,
+      "mdd_pct": -41.8
+    },
+    {
+      "year": 2026,
+      "return_pct": 10.8,
+      "mdd_pct": -37.0
+    }
+  ],
+  "monthly_data": {
+    "2006": {
+      "year_return": 19.4,
+      "avg_month": 2.8,
+      "mdd": -16.5,
+      "months": {
+        "6": {
+          "ret": 0.0,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "7": {
+          "ret": -9.0,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "8": {
+          "ret": 9.0,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "9": {
+          "ret": 8.6,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "10": {
+          "ret": 9.0,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "11": {
+          "ret": 6.0,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "12": {
+          "ret": -4.2,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        }
+      }
+    },
+    "2007": {
+      "year_return": 29.0,
+      "avg_month": 2.4,
+      "mdd": -22.1,
+      "months": {
+        "1": {
+          "ret": 3.0,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "2": {
+          "ret": -3.5,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "3": {
+          "ret": 0.6,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "4": {
+          "ret": 10.5,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "5": {
+          "ret": 5.9,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "6": {
+          "ret": 0.4,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "7": {
+          "ret": -1.2,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "8": {
+          "ret": 4.2,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "9": {
+          "ret": 10.4,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "10": {
+          "ret": 13.3,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "11": {
+          "ret": -13.9,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "12": {
+          "ret": -0.9,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        }
+      }
+    },
+    "2008": {
+      "year_return": -72.9,
+      "avg_month": -8.8,
+      "mdd": -78.6,
+      "months": {
+        "1": {
+          "ret": -24.4,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "2": {
+          "ret": -8.4,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "3": {
+          "ret": 1.8,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "4": {
+          "ret": 15.6,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "5": {
+          "ret": 11.9,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "6": {
+          "ret": -18.9,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "7": {
+          "ret": 0.4,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "8": {
+          "ret": 1.9,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "9": {
+          "ret": -30.2,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "10": {
+          "ret": -33.6,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "11": {
+          "ret": -24.0,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "12": {
+          "ret": 1.7,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        }
+      }
+    },
+    "2009": {
+      "year_return": 121.2,
+      "avg_month": 7.4,
+      "mdd": -34.4,
+      "months": {
+        "1": {
+          "ret": -5.8,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "2": {
+          "ret": -11.1,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "3": {
+          "ret": 19.9,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "4": {
+          "ret": 26.3,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "5": {
+          "ret": 5.8,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "6": {
+          "ret": 5.5,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "7": {
+          "ret": 17.0,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "8": {
+          "ret": 2.7,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "9": {
+          "ret": 11.4,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "10": {
+          "ret": -6.4,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "11": {
+          "ret": 12.6,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "12": {
+          "ret": 10.7,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        }
+      }
+    },
+    "2010": {
+      "year_return": 36.9,
+      "avg_month": 3.5,
+      "mdd": -30.3,
+      "months": {
+        "1": {
+          "ret": -13.0,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "2": {
+          "ret": 9.2,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "3": {
+          "ret": 15.9,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "4": {
+          "ret": 4.2,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "5": {
+          "ret": -15.3,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "6": {
+          "ret": -12.4,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "7": {
+          "ret": 14.5,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "8": {
+          "ret": -10.2,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "9": {
+          "ret": 27.4,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "10": {
+          "ret": 12.9,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "11": {
+          "ret": -0.8,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "12": {
+          "ret": 9.7,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        }
+      }
+    },
+    "2011": {
+      "year_return": 0.0,
+      "avg_month": 0.3,
+      "mdd": -30.8,
+      "months": {
+        "1": {
+          "ret": 5.5,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "2": {
+          "ret": 6.2,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "3": {
+          "ret": -1.4,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "4": {
+          "ret": 5.8,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "5": {
+          "ret": -2.8,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "6": {
+          "ret": -4.3,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "7": {
+          "ret": 3.0,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "8": {
+          "ret": -11.6,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "9": {
+          "ret": -9.4,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "10": {
+          "ret": 21.0,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "11": {
+          "ret": -6.2,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "12": {
+          "ret": -1.6,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        }
+      }
+    },
+    "2012": {
+      "year_return": 34.8,
+      "avg_month": 2.9,
+      "mdd": -22.4,
+      "months": {
+        "1": {
+          "ret": 17.3,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "2": {
+          "ret": 13.1,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "3": {
+          "ret": 10.1,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "4": {
+          "ret": -2.6,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "5": {
+          "ret": -13.9,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "6": {
+          "ret": 6.8,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "7": {
+          "ret": 1.6,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "8": {
+          "ret": 10.6,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "9": {
+          "ret": 1.6,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "10": {
+          "ret": -10.6,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "11": {
+          "ret": 2.4,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "12": {
+          "ret": -1.4,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        }
+      }
+    },
+    "2013": {
+      "year_return": 82.1,
+      "avg_month": 5.2,
+      "mdd": -11.6,
+      "months": {
+        "1": {
+          "ret": 5.3,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "2": {
+          "ret": 0.5,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "3": {
+          "ret": 6.1,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "4": {
+          "ret": 4.7,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "5": {
+          "ret": 7.1,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "6": {
+          "ret": -5.2,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "7": {
+          "ret": 13.1,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "8": {
+          "ret": -1.0,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "9": {
+          "ret": 9.6,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "10": {
+          "ret": 10.1,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "11": {
+          "ret": 6.9,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "12": {
+          "ret": 5.8,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        }
+      }
+    },
+    "2014": {
+      "year_return": 37.6,
+      "avg_month": 2.9,
+      "mdd": -16.1,
+      "months": {
+        "1": {
+          "ret": -4.1,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "2": {
+          "ret": 10.3,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "3": {
+          "ret": -5.6,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "4": {
+          "ret": -1.1,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "5": {
+          "ret": 9.0,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "6": {
+          "ret": 6.2,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "7": {
+          "ret": 2.1,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "8": {
+          "ret": 10.1,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "9": {
+          "ret": -1.7,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "10": {
+          "ret": 4.7,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "11": {
+          "ret": 9.2,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "12": {
+          "ret": -4.8,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        }
+      }
+    },
+    "2015": {
+      "year_return": 14.7,
+      "avg_month": 1.6,
+      "mdd": -26.5,
+      "months": {
+        "1": {
+          "ret": -4.4,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "2": {
+          "ret": 14.7,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "3": {
+          "ret": -5.0,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "4": {
+          "ret": 3.6,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "5": {
+          "ret": 4.4,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "6": {
+          "ret": -5.1,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "7": {
+          "ret": 8.9,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "8": {
+          "ret": -14.0,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "9": {
+          "ret": -5.1,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "10": {
+          "ret": 23.8,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "11": {
+          "ret": 1.0,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "12": {
+          "ret": -3.6,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        }
+      }
+    },
+    "2016": {
+      "year_return": 10.0,
+      "avg_month": 1.1,
+      "mdd": -23.5,
+      "months": {
+        "1": {
+          "ret": -14.1,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "2": {
+          "ret": -3.6,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "3": {
+          "ret": 13.7,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "4": {
+          "ret": -6.6,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "5": {
+          "ret": 8.7,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "6": {
+          "ret": -5.0,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "7": {
+          "ret": 14.6,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "8": {
+          "ret": 1.9,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "9": {
+          "ret": 4.1,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "10": {
+          "ret": -3.1,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "11": {
+          "ret": 0.6,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "12": {
+          "ret": 2.1,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        }
+      }
+    },
+    "2017": {
+      "year_return": 70.3,
+      "avg_month": 4.6,
+      "mdd": -9.9,
+      "months": {
+        "1": {
+          "ret": 10.3,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "2": {
+          "ret": 8.8,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "3": {
+          "ret": 3.9,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "4": {
+          "ret": 5.3,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "5": {
+          "ret": 7.6,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "6": {
+          "ret": -5.1,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "7": {
+          "ret": 8.2,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "8": {
+          "ret": 3.6,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "9": {
+          "ret": -0.6,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "10": {
+          "ret": 9.1,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "11": {
+          "ret": 3.7,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "12": {
+          "ret": 0.9,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        }
+      }
+    },
+    "2018": {
+      "year_return": -8.3,
+      "avg_month": -0.1,
+      "mdd": -42.5,
+      "months": {
+        "1": {
+          "ret": 17.8,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "2": {
+          "ret": -3.4,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "3": {
+          "ret": -8.7,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "4": {
+          "ret": 0.3,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "5": {
+          "ret": 11.3,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "6": {
+          "ret": 1.7,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "7": {
+          "ret": 5.0,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "8": {
+          "ret": 11.8,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "9": {
+          "ret": -0.8,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "10": {
+          "ret": -17.7,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "11": {
+          "ret": -1.2,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "12": {
+          "ret": -17.8,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        }
+      }
+    },
+    "2019": {
+      "year_return": 81.7,
+      "avg_month": 5.5,
+      "mdd": -21.2,
+      "months": {
+        "1": {
+          "ret": 17.8,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "2": {
+          "ret": 5.6,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "3": {
+          "ret": 7.6,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "4": {
+          "ret": 10.8,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "5": {
+          "ret": -16.5,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "6": {
+          "ret": 15.3,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "7": {
+          "ret": 4.3,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "8": {
+          "ret": -4.7,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "9": {
+          "ret": 1.4,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "10": {
+          "ret": 8.4,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "11": {
+          "ret": 8.0,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "12": {
+          "ret": 7.6,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        }
+      }
+    },
+    "2020": {
+      "year_return": 88.9,
+      "avg_month": 6.6,
+      "mdd": -51.7,
+      "months": {
+        "1": {
+          "ret": 5.6,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "2": {
+          "ret": -11.8,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "3": {
+          "ret": -21.1,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "4": {
+          "ret": 30.6,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "5": {
+          "ret": 12.4,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "6": {
+          "ret": 12.3,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "7": {
+          "ret": 14.9,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "8": {
+          "ret": 22.8,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "9": {
+          "ret": -12.0,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "10": {
+          "ret": -6.7,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "11": {
+          "ret": 22.6,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "12": {
+          "ret": 9.8,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        }
+      }
+    },
+    "2021": {
+      "year_return": 54.7,
+      "avg_month": 4.0,
+      "mdd": -21.0,
+      "months": {
+        "1": {
+          "ret": 0.2,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "2": {
+          "ret": -0.7,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "3": {
+          "ret": 2.3,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "4": {
+          "ret": 11.8,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "5": {
+          "ret": -2.8,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "6": {
+          "ret": 12.7,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "7": {
+          "ret": 5.6,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "8": {
+          "ret": 8.4,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "9": {
+          "ret": -11.4,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "10": {
+          "ret": 16.2,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "11": {
+          "ret": 3.6,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "12": {
+          "ret": 1.6,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        }
+      }
+    },
+    "2022": {
+      "year_return": -60.5,
+      "avg_month": -6.3,
+      "mdd": -63.1,
+      "months": {
+        "1": {
+          "ret": -17.2,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "2": {
+          "ret": -9.6,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "3": {
+          "ret": 7.9,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "4": {
+          "ret": -26.0,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "5": {
+          "ret": -4.8,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "6": {
+          "ret": -18.3,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "7": {
+          "ret": 25.6,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "8": {
+          "ret": -10.9,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "9": {
+          "ret": -20.9,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "10": {
+          "ret": 6.6,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "11": {
+          "ret": 9.8,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "12": {
+          "ret": -18.1,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        }
+      }
+    },
+    "2023": {
+      "year_return": 117.7,
+      "avg_month": 7.2,
+      "mdd": -22.4,
+      "months": {
+        "1": {
+          "ret": 21.2,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "2": {
+          "ret": -1.7,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "3": {
+          "ret": 18.8,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "4": {
+          "ret": 0.3,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "5": {
+          "ret": 15.2,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "6": {
+          "ret": 12.3,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "7": {
+          "ret": 7.2,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "8": {
+          "ret": -4.0,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "9": {
+          "ret": -10.2,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "10": {
+          "ret": -4.9,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "11": {
+          "ret": 21.8,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "12": {
+          "ret": 10.7,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        }
+      }
+    },
+    "2024": {
+      "year_return": 42.8,
+      "avg_month": 3.2,
+      "mdd": -26.2,
+      "months": {
+        "1": {
+          "ret": 2.9,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "2": {
+          "ret": 10.0,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "3": {
+          "ret": 1.7,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "4": {
+          "ret": -9.3,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "5": {
+          "ret": 12.4,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "6": {
+          "ret": 12.1,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "7": {
+          "ret": -4.3,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "8": {
+          "ret": 1.1,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "9": {
+          "ret": 4.4,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "10": {
+          "ret": -2.4,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "11": {
+          "ret": 10.1,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "12": {
+          "ret": 0.1,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        }
+      }
+    },
+    "2025": {
+      "year_return": 30.4,
+      "avg_month": 2.6,
+      "mdd": -41.8,
+      "months": {
+        "1": {
+          "ret": 3.5,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "2": {
+          "ret": -6.0,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "3": {
+          "ret": -15.6,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "4": {
+          "ret": -0.3,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "5": {
+          "ret": 18.2,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "6": {
+          "ret": 12.5,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "7": {
+          "ret": 4.3,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "8": {
+          "ret": 1.2,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "9": {
+          "ret": 10.5,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "10": {
+          "ret": 9.0,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "11": {
+          "ret": -3.9,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "12": {
+          "ret": -1.9,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        }
+      }
+    },
+    "2026": {
+      "year_return": 10.8,
+      "avg_month": 1.7,
+      "mdd": -37.0,
+      "months": {
+        "1": {
+          "ret": 1.8,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "2": {
+          "ret": -5.2,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "3": {
+          "ret": -10.3,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "4": {
+          "ret": 32.9,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "5": {
+          "ret": 21.5,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "6": {
+          "ret": -1.7,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "7": {
+          "ret": -13.5,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "8": {
+          "ret": 7.9,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "9": {
+          "ret": 6.0,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "10": {
+          "ret": -13.7,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "11": {
+          "ret": -11.2,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": false
+        },
+        "12": {
+          "ret": 6.3,
+          "tags": [],
+          "summary": "",
+          "is_ongoing": true
+        }
+      }
+    }
+  }
+}
