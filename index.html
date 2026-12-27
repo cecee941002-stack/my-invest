@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#F8F9FA" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="나의 투자" />
+  <title>나의 투자 · QLD</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23FF6B00'/%3E%3Cpath d='M22 68 L42 48 L56 60 L78 32 M62 32 L78 32 L78 48' fill='none' stroke='white' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #F5F6F8;
+      --card: #FFFFFF;
+      --text: #191F28;
+      --sub: #6B7684;
+      --muted: #8B95A1;
+      --line: #ECEEF2;
+      --orange: #FF6B00;
+      --orange-soft: #FFF3EB;
+      --red: #E53935;
+      --red-soft: #FFEBEE;
+      --blue: #1E88E5;
+      --blue-soft: #E3F2FD;
+      --green: #16A34A;
+      --green-soft: #DCFCE7;
+      --radius: 18px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 88px;
+      line-height: 1.45;
+    }
+    .app-wrap { max-width: 480px; margin: 0 auto; padding: 14px 16px 24px; }
+
+    /* Header */
+    .header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: var(--orange); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 10px rgba(255, 107, 0, 0.25);
+    }
+    .brand-title { font-size: 18px; font-weight: 800; letter-spacing: -0.3px; }
+    .brand-sub { font-size: 12px; color: var(--sub); font-weight: 500; }
+    .header-right { display: flex; align-items: center; gap: 8px; }
+    .status-pill {
+      font-size: 11px; font-weight: 700; color: var(--orange);
+      background: var(--orange-soft); padding: 5px 10px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--orange); }
+    .icon-btn {
+      width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line);
+      background: var(--card); color: var(--sub); cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* Cards & Common */
+    .card {
+      background: var(--card); border-radius: var(--radius);
+      padding: 18px; margin-bottom: 14px; box-shadow: var(--shadow);
+      border: 1px solid rgba(0, 0, 0, 0.03);
+    }
+    .card-title-row {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .card-title { font-size: 15px; font-weight: 800; letter-spacing: -0.2px; }
+    .card-sub { font-size: 12px; color: var(--sub); }
+    .up { color: var(--red) !important; }
+    .down { color: var(--blue) !important; }
+    .orange { color: var(--orange) !important; }
+    .tab-section { display: none; }
+    .tab-section.active { display: block; animation: fadeIn 0.18s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Tab 1: Price & ATH */
+    .price-main { font-size: 32px; font-weight: 900; letter-spacing: -0.8px; line-height: 1.15; }
+    .price-change { font-size: 14px; font-weight: 700; margin-top: 4px; }
+    .price-krw { font-size: 13px; color: var(--sub); margin-top: 6px; }
+    .ath-box {
+      margin-top: 14px; padding: 14px; border-radius: 14px;
+      background: #F8FAFC; border: 1px solid var(--line);
+    }
+    .ath-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .ath-label { font-size: 12px; font-weight: 700; color: var(--sub); }
+    .ath-badge {
+      font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+      background: var(--blue-soft); color: var(--blue);
+    }
+    .ath-badge.near { background: var(--orange-soft); color: var(--orange); }
+    .progress-track {
+      height: 8px; background: #E5E8EB; border-radius: 999px; overflow: hidden; margin: 8px 0;
+    }
+    .progress-fill { height: 100%; border-radius: 999px; background: var(--orange); transition: width 0.3s; }
+    .ath-guide { font-size: 12px; color: var(--text); font-weight: 600; margin-top: 6px; }
+    .ath-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* CAGR Grid */
+    .cagr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .metric-box {
+      background: #FFF9F5; border: 1px solid #FFE4D1; border-radius: 14px; padding: 14px;
+    }
+    .metric-box.sub { background: #F8F9FA; border-color: var(--line); }
+    .metric-label { font-size: 11px; color: var(--sub); font-weight: 600; }
+    .metric-val { font-size: 22px; font-weight: 900; margin-top: 4px; letter-spacing: -0.5px; }
+    .metric-foot { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+    /* Monthly Grid */
+    .year-select {
+      border: 1px solid var(--line); background: #F8F9FA; border-radius: 10px;
+      padding: 6px 10px; font-size: 13px; font-weight: 700; color: var(--text);
+      outline: none;
+    }
+    .year-stats {
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+      font-size: 12px; margin-bottom: 12px; color: var(--sub);
+    }
+    .mini-pill {
+      padding: 3px 8px; border-radius: 8px; font-size: 11px; font-weight: 700;
+      background: #F2F4F6; color: var(--text);
+    }
+    .mini-pill.mdd { background: var(--blue-soft); color: var(--blue); }
+    .month-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .month-tile {
+      border: none; border-radius: 12px; padding: 10px 4px;
+      text-align: center; cursor: pointer; transition: transform 0.12s;
+      background: #F2F4F6; color: var(--muted); position: relative;
+    }
+    .month-tile:active { transform: scale(0.96); }
+    .month-tile.has-data { cursor: pointer; }
+    .month-tile .m-name { font-size: 11px; font-weight: 700; opacity: 0.85; }
+    .month-tile .m-ret { font-size: 13px; font-weight: 800; margin-top: 3px; }
+    .month-tile .ai-dot {
+      position: absolute; top: 5px; right: 5px;
+      width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: 0.55;
+    }
+    .tile-hint { font-size: 11px; color: var(--muted); text-align: center; margin-top: 10px; }
+
+    /* Tab 2: Simulator */
+    .info-banner {
+      background: var(--orange-soft); color: #C2410C; border-radius: 12px;
+      padding: 10px 14px; font-size: 12px; font-weight: 700;
+      margin-bottom: 14px; text-align: center;
+    }
+    .slider-group { margin-bottom: 16px; }
+    .slider-group:last-child { margin-bottom: 0; }
+    .slider-head {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;
+    }
+    .slider-label-wrap { display: flex; align-items: center; gap: 8px; }
+    .slider-label { font-size: 13px; font-weight: 700; }
+    .slider-val {
+      font-size: 14px; font-weight: 800; color: var(--orange);
+      background: var(--orange-soft); padding: 3px 9px; border-radius: 8px;
+    }
+    .load-btn {
+      border: none; background: var(--orange); color: #fff;
+      font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; cursor: pointer;
+    }
+    input[type="range"] {
+      width: 100%; accent-color: var(--orange); height: 6px; cursor: pointer;
+    }
+    .accordion-btn {
+      width: 100%; border: 1px solid var(--line); background: #F9FAFB;
+      border-radius: 12px; padding: 11px 14px; font-size: 13px; font-weight: 700;
+      color: var(--sub); display: flex; justify-content: space-between; align-items: center;
+      cursor: pointer; margin-top: 12px;
+    }
+    .accordion-body { display: none; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .accordion-body.open { display: block; }
+    .toggle-row {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 14px; font-size: 13px; font-weight: 700;
+    }
+    .switch { position: relative; display: inline-block; width: 44px; height: 24px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .switch-slider {
+      position: absolute; inset: 0; background: #D1D6DB; border-radius: 999px;
+      transition: 0.2s; cursor: pointer;
+    }
+    .switch-slider:before {
+      content: ""; position: absolute; width: 18px; height: 18px; left: 3px; bottom: 3px;
+      background: #fff; border-radius: 50%; transition: 0.2s;
+    }
+    .switch input:checked + .switch-slider { background: var(--orange); }
+    .switch input:checked + .switch-slider:before { transform: translateX(20px); }
+
+    .sim-result-center { text-align: center; padding: 4px 0 12px; }
+    .sim-result-label { font-size: 13px; font-weight: 700; color: var(--sub); }
+    .sim-result-big { font-size: 30px; font-weight: 900; color: var(--orange); margin: 4px 0; letter-spacing: -0.8px; }
+    .sim-result-sub { font-size: 12px; color: var(--muted); }
+    .range-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .range-box { border-radius: 14px; padding: 12px; text-align: center; }
+    .range-box.min { background: var(--blue-soft); color: var(--blue); }
+    .range-box.max { background: var(--red-soft); color: var(--red); }
+    .range-box .r-label { font-size: 11px; font-weight: 700; opacity: 0.9; }
+    .range-box .r-val { font-size: 16px; font-weight: 900; margin-top: 3px; }
+    .range-box .r-note { font-size: 10px; opacity: 0.8; margin-top: 2px; }
+    .chart-wrap { width: 100%; overflow: hidden; margin-top: 6px; }
+    .chart-legend {
+      display: flex; justify-content: center; gap: 14px; font-size: 11px;
+      font-weight: 700; color: var(--sub); margin-top: 8px;
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+    /* Tab 3: Portfolio */
+    .split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+    .split-box { background: #F8F9FA; border-radius: 12px; padding: 10px 12px; }
+    .split-box .s-label { font-size: 11px; color: var(--sub); font-weight: 600; }
+    .split-box .s-val { font-size: 14px; font-weight: 800; margin-top: 2px; }
+    .input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .field label { display: block; font-size: 11px; font-weight: 700; color: var(--sub); margin-bottom: 4px; }
+    .field input {
+      width: 100%; padding: 9px 10px; border: 1px solid var(--line);
+      border-radius: 10px; font-size: 14px; font-weight: 600; outline: none;
+    }
+    .field input:focus { border-color: var(--orange); }
+    .primary-btn {
+      width: 100%; border: none; background: var(--orange); color: #fff;
+      font-size: 14px; font-weight: 800; padding: 12px; border-radius: 12px; cursor: pointer;
+    }
+    .secondary-btn {
+      width: 100%; border: 1px solid var(--line); background: #F8F9FA; color: var(--text);
+      font-size: 13px; font-weight: 700; padding: 10px; border-radius: 12px; cursor: pointer;
+    }
+    .record-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 11px 0; border-bottom: 1px solid var(--line);
+    }
+    .record-item:last-child { border-bottom: none; }
+    .rec-date { font-size: 12px; color: var(--sub); font-weight: 600; }
+    .rec-detail { font-size: 14px; font-weight: 800; margin-top: 2px; }
+    .rec-sub { font-size: 11px; color: var(--muted); }
+    .del-btn {
+      border: none; background: var(--red-soft); color: var(--red);
+      font-size: 11px; font-weight: 700; padding: 5px 9px; border-radius: 8px; cursor: pointer;
+    }
+    .calc-result {
+      margin-top: 10px; padding: 12px; border-radius: 12px;
+      background: #FFF9F5; border: 1px solid #FFE4D1; font-size: 13px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px);
+      border-top: 1px solid var(--line); z-index: 50;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .nav-inner {
+      max-width: 480px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+    }
+    .nav-btn {
+      border: none; background: none; padding: 10px 0 9px;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      color: var(--muted); font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .nav-btn.active { color: var(--orange); }
+
+    /* Bottom Sheet Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45);
+      z-index: 100; display: none; align-items: flex-end; justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: 100%; max-width: 480px; background: #fff;
+      border-radius: 24px 24px 0 0; padding: 12px 20px 24px;
+      animation: slideUp 0.2s ease;
+    }
+    @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .sheet-handle { width: 38px; height: 4px; border-radius: 999px; background: #D1D6DB; margin: 0 auto 14px; }
+    .sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .sheet-title-wrap { display: flex; align-items: center; gap: 8px; }
+    .sheet-title { font-size: 18px; font-weight: 900; }
+    .sheet-badge { font-size: 14px; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
+    .sheet-badge.up { background: var(--red-soft); color: var(--red); }
+    .sheet-badge.down { background: var(--blue-soft); color: var(--blue); }
+    .close-x { border: none; background: none; font-size: 22px; color: var(--sub); cursor: pointer; padding: 2px 6px; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .tag-pill { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+    .tag-pill.up { background: var(--red-soft); color: var(--red); }
+    .tag-pill.down { background: var(--blue-soft); color: var(--blue); }
+    .summary-box {
+      background: #F8F9FA; border-radius: 14px; padding: 14px;
+      font-size: 14px; color: var(--text); line-height: 1.6; margin-bottom: 12px;
+    }
+    .sheet-foot { font-size: 11px; color: var(--muted); margin-bottom: 14px; }
+    .empty-msg { text-align: center; font-size: 13px; color: var(--muted); padding: 18px 0; }
+  </style>
+</head>
+<body>
+  <div class="app-wrap">
+    <!-- Top Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        </div>
+        <div>
+          <div class="brand-title">나의 투자</div>
+          <div class="brand-sub">QLD (2x Nasdaq 100)</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="status-pill"><span class="status-dot"></span><span id="statusDate">불러오는 중</span></div>
+        <button class="icon-btn" id="openSettingsBtn" aria-label="설정">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- TAB 1: QLD 분석 -->
+    <section id="tab-analysis" class="tab-section active">
+      <div class="card">
+        <div class="card-title-row">
+          <div class="card-title">QLD 현재가</div>
+          <div class="card-sub" id="fxDisplay">환율 1,400.0원</div>
+        </div>
+        <div class="price-main" id="priceUsd">$--.--</div>
+        <div class="price-change" id="priceChange">데이터 로딩 중...</div>
+        <div class="price-krw" id="priceKrw">원화 환산 약 --원</div>
+
+        <div class="ath-box">
+          <div class="ath-top">
+            <span class="ath-label">역대 전고점(ATH) 대비 하락률</span>
+            <span class="ath-badge" id="athDdBadge">0.0%</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="athBar" style="width:100%"></div></div>
+          <div class="ath-guide" id="athGuide">분할매수 구간 계산 중...</div>
+          <div class="ath-meta" id="athMeta">전고점 $--.-- (----.--.--)</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title-row">
+          <div class="card-title">장기 성과 요약 (2006~현재)</div>
+          <div class="card-sub" id="historySpan">20년+</div>
+        </div>
+        <div class="cagr-grid">
+          <div class="metric-box">
+            <div class="metric-label">전체 연평균 (CAGR)</div>
+            <div class="metric-val orange" id="cagrAll">+--.-%</div>
+            <div class="metric-foot" id="posYearsInfo">상승 연도 --/--년</div>
+          </div>
+          <div class="metric-box sub">
+            <div class="metric-label">최근 10년 연평균</div>
+            <div class="metric-val up" id="cagr10y">+--.-%</div>
+            <div class="metric-foot" id="allTimeMddInfo">역대 최대낙폭 --.-%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title-row">
+          <div class="card-title">연도별 월간 수익률</div>
+          <select id="yearSelect" class="year-select"></select>
+        </div>
+        <div class="year-stats" id="yearStats"></div>
+        <div class="month-grid" id="monthGrid"></div>
+        <div class="tile-hint">원하는 달을 누르면 상승·하락 이유 AI 요약 팝업이 열립니다</div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 단일 통합 시뮬레이터 -->
+    <section id="tab-sim" class="tab-section">
+      <div class="info-banner" id="simBanner">QLD 전체 역사 (2006~현재) 기준 · 연평균 +23.8%</div>
+
+      <div class="card">
+        <div class="slider-group">
+          <div class="slider-head">
+            <div class="slider-label-wrap">
+              <span class="slider-label">초기 시드머니</span>
+              <button class="load-btn" id="loadPortfolioBtn">내 자산 불러오기</button>
+            </div>
+            <span class="slider-val" id="seedValText">3,000만 원</span>
+          </div>
+          <input type="range" id="simSeed" min="0" max="50000" step="100" value="3000" />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-head">
+            <span class="slider-label">월 추가 적립금</span>
+            <span class="slider-val" id="monthlyValText">50만 원</span>
+          </div>
+          <input type="range" id="simMonthly" min="0" max="1000" step="10" value="50" />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-head">
+            <span class="slider-label">투자 기간</span>
+            <span class="slider-val" id="yearsValText">10년</span>
+          </div>
+          <input type="range" id="simYears" min="1" max="30" step="1" value="10" />
+        </div>
+
+        <button class="accordion-btn" id="toggleSimOpt">
+          <span>상세 옵션 (세금 · 증액 · 환율 · 수익률)</span>
+          <span id="simOptArrow">⌄</span>
+        </button>
+
+        <div class="accordion-body" id="simOptBody">
+          <div class="toggle-row">
+            <span>양도소득세(22%) 자동 차감</span>
+            <label class="switch">
+              <input type="checkbox" id="simTaxToggle" checked />
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+          <div class="slider-group">
+            <div class="slider-head">
+              <span class="slider-label">매년 월 적립금 증액률</span>
+              <span class="slider-val" id="incValText">0%</span>
+            </div>
+            <input type="range" id="simInc" min="0" max="20" step="1" value="0" />
+          </div>
+          <div class="slider-group">
+            <div class="slider-head">
+              <span class="slider-label">예상 만기 환율</span>
+              <span class="slider-val" id="fxSimValText">1,400원</span>
+            </div>
+            <input type="range" id="simFx" min="1100" max="1700" step="10" value="1400" />
+          </div>
+          <div class="slider-group">
+            <div class="slider-head">
+              <span class="slider-label">기준 연평균 수익률 직접 수정</span>
+              <span class="slider-val" id="rateSimValText">23.8%</span>
+            </div>
+            <input type="range" id="simRate" min="5" max="35" step="0.2" value="23.8" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sim-result-center">
+          <div class="sim-result-label" id="simMainLabel">전체 역사 평균 예상 실수령액 (세후)</div>
+          <div class="sim-result-big" id="simAvgVal">--원</div>
+          <div class="sim-result-sub" id="simPrincipalSub">총 투자원금 --원</div>
+        </div>
+        <div class="range-grid">
+          <div class="range-box min">
+            <div class="r-label">폭락장 겪을 때 (최소)</div>
+            <div class="r-val" id="simMinVal">--원</div>
+            <div class="r-note" id="simMinNote">과거 최악 시점 대입</div>
+          </div>
+          <div class="range-box max">
+            <div class="r-label">상승장 만날 때 (최대)</div>
+            <div class="r-val" id="simMaxVal">--원</div>
+            <div class="r-note" id="simMaxNote">과거 최고 시점 대입</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title-row">
+          <div class="card-title">QLD 전체 역사 기반 예상 성장 범위</div>
+          <div class="card-sub" id="goalReachText">목표 달성 계산 중</div>
+        </div>
+        <div class="chart-wrap" id="simChartWrap"></div>
+        <div class="chart-legend">
+          <span class="legend-item"><span class="legend-dot" style="background:var(--red)"></span>상승장(최대)</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--orange)"></span>역사 평균</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--blue)"></span>폭락장(최소)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 내 투자현황 -->
+    <section id="tab-portfolio" class="tab-section">
+      <div class="card">
+        <div class="card-title-row">
+          <div class="card-title">내 QLD 평가금액</div>
+          <div class="card-sub" id="portSharesText">0주 보유</div>
+        </div>
+        <div class="price-main" id="portTotalKrw">0원</div>
+        <div class="price-change" id="portProfitText">매수 기록을 추가해 주세요</div>
+
+        <div class="split-grid">
+          <div class="split-box">
+            <div class="s-label">순수 주가 수익</div>
+            <div class="s-val" id="portStockGain">0원</div>
+          </div>
+          <div class="split-box">
+            <div class="s-label">환차익 (환율 변동)</div>
+            <div class="s-val" id="portFxGain">0원</div>
+          </div>
+          <div class="split-box">
+            <div class="s-label">내 평균 매수가</div>
+            <div class="s-val" id="portAvgUsd">$0.00</div>
+          </div>
+          <div class="split-box">
+            <div class="s-label">총 투자원금</div>
+            <div class="s-val" id="portPrincipal">0원</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title-row">
+          <div class="card-title">목표 자산 달성률</div>
+          <button class="load-btn" id="editGoalBtn" style="background:#F2F4F6;color:var(--text);">목표 수정</button>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;">
+          <span style="font-size:20px;font-weight:900;color:var(--orange);" id="goalPctText">0.0%</span>
+          <span style="font-size:12px;color:var(--sub);" id="goalTargetText">목표 1억 원</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="goalBar" style="width:0%"></div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title-row">
+          <div class="card-title">매수 기록 추가</div>
+          <div class="card-sub">내 기기에만 안전 저장</div>
+        </div>
+        <div class="input-grid">
+          <div class="field"><label>매수일</label><input type="date" id="recDate" /></div>
+          <div class="field"><label>수량 (주)</label><input type="number" id="recShares" step="any" placeholder="예: 10" /></div>
+          <div class="field"><label>매수 단가 ($)</label><input type="number" id="recPrice" step="any" placeholder="예: 95.5" /></div>
+          <div class="field"><label>당시 환율 (원)</label><input type="number" id="recFx" step="any" placeholder="예: 1380" /></div>
+        </div>
+        <button class="primary-btn" id="addRecordBtn">매수 기록 저장</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title-row">
+          <div class="card-title">나의 매수 내역</div>
+          <div class="card-sub" id="recCountText">0건</div>
+        </div>
+        <div id="recordList"></div>
+      </div>
+
+      <!-- 계산기 2종 -->
+      <div class="card">
+        <button class="accordion-btn" id="toggleWaterCalc" style="margin-top:0;">
+          <span>물타기(추가 매수) 평단가 계산기</span>
+          <span id="waterArrow">⌄</span>
+        </button>
+        <div class="accordion-body" id="waterBody">
+          <div class="input-grid">
+            <div class="field"><label>추가 매수 단가 ($)</label><input type="number" id="waterPrice" step="any" /></div>
+            <div class="field"><label>추가 매수 금액 (만 원)</label><input type="number" id="waterKrw" step="any" placeholder="예: 300" /></div>
+          </div>
+          <div class="calc-result" id="waterResult">추가 매수 금액을 입력하면 예상 평단가가 계산됩니다.</div>
+        </div>
+
+        <button class="accordion-btn" id="toggleTaxCalc">
+          <span>해외주식 양도소득세 계산기 (22%)</span>
+          <span id="taxArrow">⌄</span>
+        </button>
+        <div class="accordion-body" id="taxBody">
+          <div class="input-grid">
+            <div class="field"><label>매도 예정 주수</label><input type="number" id="taxShares" step="any" placeholder="전체 보유량" /></div>
+            <div class="field"><label>매도 예정 단가 ($)</label><input type="number" id="taxPrice" step="any" /></div>
+          </div>
+          <div class="calc-result" id="taxResult">매도 수량과 단가를 입력하면 250만 원 공제 후 예상 세금이 계산됩니다.</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <div class="nav-inner">
+      <button class="nav-btn active" data-tab="tab-analysis">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span>QLD 분석</span>
+      </button>
+      <button class="nav-btn" data-tab="tab-sim">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span>시뮬레이터</span>
+      </button>
+      <button class="nav-btn" data-tab="tab-portfolio">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        <span>내 투자현황</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Monthly AI Summary Bottom Sheet -->
+  <div class="modal-backdrop" id="monthModal">
+    <div class="modal-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div class="sheet-title-wrap">
+          <span class="sheet-title" id="modalTitle">2026년 1월</span>
+          <span class="sheet-badge" id="modalBadge">+0.0%</span>
+        </div>
+        <button class="close-x" id="closeMonthModal">&times;</button>
+      </div>
+      <div class="tag-row" id="modalTags"></div>
+      <div class="summary-box" id="modalSummary"></div>
+      <div class="sheet-foot" id="modalFoot">AI 자동 요약 · 매월 말 자동 업데이트</div>
+      <button class="primary-btn" id="confirmMonthModal">확인</button>
+    </div>
+  </div>
+
+  <!-- Settings & Backup Modal -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <span class="sheet-title">데이터 관리 및 정보</span>
+        <button class="close-x" id="closeSettingsModal">&times;</button>
+      </div>
+      <div class="summary-box" style="font-size:12px;">
+        <div><strong>최종 자동 업데이트:</strong> <span id="infoUpdatedAt">-</span></div>
+        <div style="margin-top:4px;"><strong>기준 거래일:</strong> <span id="infoTradeDate">-</span></div>
+        <div style="margin-top:6px;color:var(--sub);">매수 기록은 내 기기 브라우저에만 저장됩니다. 기기 변경 전 아래 백업 기능으로 파일을 저장해 두세요.</div>
+      </div>
+      <div style="display:grid;gap:8px;">
+        <button class="secondary-btn" id="exportBackupBtn">내 매수 기록 백업 파일 저장 (.json)</button>
+        <button class="secondary-btn" id="importBackupBtn">백업 파일 불러오기</button>
+        <input type="file" id="importFileInput" accept="application/json" style="display:none;" />
+        <button class="primary-btn" id="closeSettingsConfirm">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const FALLBACK_DATA = {
+      updated_at: "샘플 데이터",
+      latest_trade_date: "2026-12-26",
+      price: 118.42,
+      prev_close: 115.59,
+      change: 2.83,
+      change_pct: 2.45,
+      ath: 124.5,
+      ath_date: "2026-11-12",
+      drawdown_from_ath: -4.88,
+      fx_rate: 1410.0,
+      cagr_all: 23.8,
+      cagr_10y: 30.4,
+      all_time_mdd: -83.1,
+      years_count: 20.5,
+      positive_years: 18,
+      total_years: 21,
+      annual_returns: [
+        { year: 2006, return_pct: 18.5, mdd_pct: -12.1 },
+        { year: 2007, return_pct: 34.2, mdd_pct: -18.4 },
+        { year: 2008, return_pct: -72.9, mdd_pct: -83.1 },
+        { year: 2009, return_pct: 109.6, mdd_pct: -24.5 },
+        { year: 2010, return_pct: 36.4, mdd_pct: -26.8 },
+        { year: 2011, return_pct: -2.4, mdd_pct: -31.2 },
+        { year: 2012, return_pct: 34.8, mdd_pct: -21.5 },
+        { year: 2013, return_pct: 79.6, mdd_pct: -10.8 },
+        { year: 2014, return_pct: 38.2, mdd_pct: -15.6 },
+        { year: 2015, return_pct: 15.1, mdd_pct: -26.4 },
+        { year: 2016, return_pct: 10.6, mdd_pct: -27.2 },
+        { year: 2017, return_pct: 69.2, mdd_pct: -9.4 },
+        { year: 2018, return_pct: -6.1, mdd_pct: -41.8 },
+        { year: 2019, return_pct: 84.1, mdd_pct: -18.2 },
+        { year: 2020, return_pct: 94.3, mdd_pct: -51.7 },
+        { year: 2021, return_pct: 53.8, mdd_pct: -21.4 },
+        { year: 2022, return_pct: -60.5, mdd_pct: -63.7 },
+        { year: 2023, return_pct: 112.4, mdd_pct: -19.8 },
+        { year: 2024, return_pct: 48.6, mdd_pct: -25.1 },
+        { year: 2025, return_pct: 31.2, mdd_pct: -22.3 },
+        { year: 2026, return_pct: 24.5, mdd_pct: -16.4 }
+      ],
+      monthly_data: {
+        "2026": { year_return: 24.5, avg_month: 2.0, mdd: -16.4, months: { "1": { ret: 4.1, tags: ["#AI반도체", "#실적기대"], summary: "빅테크 실적 기대감으로 상승 출발했습니다.", is_ongoing: false } } }
+      }
+    };
+
+    const STORE_KEY = "my_invest_qld_records_v1";
+    const GOAL_KEY = "my_invest_qld_goal_v1";
+
+    let appData = FALLBACK_DATA;
+    let records = JSON.parse(localStorage.getItem(STORE_KEY) || "[]");
+    let goalKrw = Number(localStorage.getItem(GOAL_KEY) || "100000000");
+
+    const $ = (id) => document.getElementById(id);
+
+    function fmtNum(n, dec = 0) {
+      return Number(n || 0).toLocaleString("ko-KR", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    }
+
+    function fmtKRWCompact(won) {
+      const sign = won < 0 ? "-" : "";
+      const abs = Math.abs(Math.round(won));
+      if (abs >= 100000000) {
+        const eok = Math.floor(abs / 100000000);
+        const man = Math.round((abs % 100000000) / 10000);
+        return man > 0 ? `${sign}${fmtNum(eok)}억 ${fmtNum(man)}만 원` : `${sign}${fmtNum(eok)}억 원`;
+      }
+      if (abs >= 10000) {
+        return `${sign}${fmtNum(Math.round(abs / 10000))}만 원`;
+      }
+      return `${sign}${fmtNum(abs)}원`;
+    }
+
+    function fmtSignedPct(v) {
+      const num = Number(v || 0);
+      return `${num > 0 ? "+" : ""}${num.toFixed(1)}%`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    async function loadLiveData() {
+      try {
+        const res = await fetch(`./qld_data.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("JSON fetch failed");
+        const json = await res.json();
+        if (json && json.price) {
+          appData = json;
+        }
+      } catch (err) {
+        console.warn("Using fallback data:", err);
+      }
+      initUI();
+    }
+
+    function initUI() {
+      // Header & Settings Info
+      $("statusDate").textContent = appData.latest_trade_date || "자동 갱신";
+      $("infoUpdatedAt").textContent = appData.updated_at || "-";
+      $("infoTradeDate").textContent = appData.latest_trade_date || "-";
+
+      // Defaults for inputs based on live data
+      const fx = Number(appData.fx_rate || 1400);
+      $("simFx").value = Math.min(1700, Math.max(1100, Math.round(fx / 10) * 10));
+      $("simRate").value = Math.min(35, Math.max(5, Number(appData.cagr_all || 23.8)));
+      $("recDate").value = new Date().toISOString().slice(0, 10);
+      $("recPrice").value = appData.price;
+      $("recFx").value = Math.round(fx);
+      $("waterPrice").value = appData.price;
+      $("taxPrice").value = appData.price;
+
+      renderAnalysis();
+      renderSimulator();
+      renderPortfolio();
+    }
+
+    // --- TAB 1: ANALYSIS ---
+    function renderAnalysis() {
+      const p = Number(appData.price || 0);
+      const chg = Number(appData.change || 0);
+      const chgPct = Number(appData.change_pct || 0);
+      const fx = Number(appData.fx_rate || 1400);
+      const ath = Number(appData.ath || p);
+      const dd = Number(appData.drawdown_from_ath || 0);
+
+      $("fxDisplay").textContent = `환율 ${fmtNum(fx, 1)}원`;
+      $("priceUsd").textContent = `$${fmtNum(p, 2)}`;
+
+      const isUp = chg >= 0;
+      const chgEl = $("priceChange");
+      chgEl.className = `price-change ${isUp ? "up" : "down"}`;
+      chgEl.textContent = `${isUp ? "▲" : "▼"} ${isUp ? "+" : ""}${chgPct.toFixed(2)}% (${isUp ? "+" : ""}$${Math.abs(chg).toFixed(2)})`;
+      $("priceKrw").textContent = `원화 환산 약 ${fmtNum(Math.round(p * fx))}원`;
+
+      // ATH & Buy Guide
+      const ddBadge = $("athDdBadge");
+      ddBadge.textContent = `${dd.toFixed(1)}%`;
+      ddBadge.className = `ath-badge ${dd > -10 ? "near" : ""}`;
+      const barPct = Math.max(8, Math.min(100, (p / ath) * 100));
+      $("athBar").style.width = `${barPct}%`;
+      $("athBar").style.background = dd <= -20 ? "var(--blue)" : "var(--orange)";
+
+      let guide = "전고점 부근 · 정액 적립식 유지 구간";
+      if (dd <= -40) guide = "강력 분할매수 구간 (역대급 과매도 영역)";
+      else if (dd <= -30) guide = "적극 분할매수 구간 (전고점 대비 -30% 이하)";
+      else if (dd <= -20) guide = "1차 분할매수 구간 (조정장 진입 -20% 이하)";
+      else if (dd <= -10) guide = "관심·소액 추가매수 구간 (-10%대 눌림목)";
+      $("athGuide").textContent = guide;
+      $("athMeta").textContent = `역대 전고점 $${fmtNum(ath, 2)} (${appData.ath_date || "-"})`;
+
+      // CAGR Summary
+      $("historySpan").textContent = `${appData.years_count || 20.5}년 데이터`;
+      $("cagrAll").textContent = fmtSignedPct(appData.cagr_all);
+      $("cagr10y").textContent = fmtSignedPct(appData.cagr_10y);
+      $("posYearsInfo").textContent = `상승 연도 ${appData.positive_years || 0} / ${appData.total_years || 0}년`;
+      $("allTimeMddInfo").textContent = `역대 최대낙폭 ${Number(appData.all_time_mdd || 0).toFixed(1)}%`;
+
+      // Year Select Dropdown (Descending, auto-includes 2027, 2028...)
+      const years = Object.keys(appData.monthly_data || {}).sort((a, b) => Number(b) - Number(a));
+      const sel = $("yearSelect");
+      const prevSel = sel.value;
+      sel.innerHTML = years.map((y) => `<option value="${y}">${y}년</option>`).join("");
+      if (prevSel && years.includes(prevSel)) sel.value = prevSel;
+      else if (years.length) sel.value = years[0];
+
+      renderMonthlyGrid(sel.value);
+    }
+
+    function renderMonthlyGrid(year) {
+      const yObj = (appData.monthly_data || {})[year];
+      const grid = $("monthGrid");
+      const stats = $("yearStats");
+      if (!yObj) {
+        stats.innerHTML = "";
+        grid.innerHTML = `<div class="empty-msg" style="grid-column:1/-1;">데이터가 없습니다.</div>`;
+        return;
+      }
+
+      const yr = Number(yObj.year_return || 0);
+      const avg = Number(yObj.avg_month || 0);
+      const mdd = Number(yObj.mdd || 0);
+      stats.innerHTML = `
+        <span class="mini-pill ${yr >= 0 ? "up" : "down"}">연간 ${fmtSignedPct(yr)}</span>
+        <span class="mini-pill">월평균 ${fmtSignedPct(avg)}</span>
+        <span class="mini-pill mdd">최대하락(MDD) ${mdd.toFixed(1)}%</span>
+      `;
+
+      let html = "";
+      for (let m = 1; m <= 12; m++) {
+        const mObj = (yObj.months || {})[String(m)];
+        if (!mObj) {
+          html += `<div class="month-tile"><div class="m-name">${m}월</div><div class="m-ret">-</div></div>`;
+          continue;
+        }
+        const ret = Number(mObj.ret || 0);
+        const isUp = ret >= 0;
+        const mag = Math.min(1, Math.abs(ret) / 22);
+        const bg = isUp
+          ? `rgba(229, 57, 53, ${(0.08 + mag * 0.2).toFixed(2)})`
+          : `rgba(30, 136, 229, ${(0.08 + mag * 0.22).toFixed(2)})`;
+        const color = isUp ? "#C62828" : "#1565C0";
+        const hasAi = Boolean(mObj.summary);
+        html += `
+          <button class="month-tile has-data" data-year="${year}" data-month="${m}" style="background:${bg};color:${color};">
+            ${hasAi ? `<span class="ai-dot" title="AI 요약 있음"></span>` : ""}
+            <div class="m-name">${m}월</div>
+            <div class="m-ret">${fmtSignedPct(ret)}</div>
+          </button>
+        `;
+      }
+      grid.innerHTML = html;
+
+      grid.querySelectorAll(".month-tile.has-data").forEach((btn) => {
+        btn.addEventListener("click", () => openMonthModal(btn.dataset.year, btn.dataset.month));
+      });
+    }
+
+    function openMonthModal(year, month) {
+      const mObj = appData.monthly_data?.[year]?.months?.[month];
+      if (!mObj) return;
+      const ret = Number(mObj.ret || 0);
+      const isUp = ret >= 0;
+
+      $("modalTitle").textContent = `${year}년 ${month}월`;
+      const badge = $("modalBadge");
+      badge.textContent = fmtSignedPct(ret);
+      badge.className = `sheet-badge ${isUp ? "up" : "down"}`;
+
+      const tags = Array.isArray(mObj.tags) && mObj.tags.length
+        ? mObj.tags
+        : [isUp ? "#나스닥상승" : "#기술주조정", mObj.is_ongoing ? "#진행중" : "#월간집계"];
+      $("modalTags").innerHTML = tags
+        .map((t) => `<span class="tag-pill ${isUp ? "up" : "down"}">${escapeHtml(t)}</span>`)
+        .join("");
+
+      if (mObj.summary) {
+        $("modalSummary").textContent = mObj.summary;
+      } else {
+        $("modalSummary").textContent = `${year}년 ${month}월 QLD는 ${fmtSignedPct(ret)} 변동했습니다. 이 달의 상세 AI 요약은 다음 자동 업데이트 실행 시 순차적으로 채워집니다.`;
+      }
+
+      $("modalFoot").textContent = mObj.is_ongoing
+        ? "진행 중인 달 · 매주
