@@ -106,9 +106,10 @@
     .ath-guide { font-size: 12px; color: var(--text); font-weight: 600; margin-top: 6px; }
     .ath-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
-    /* New QLD Chart Card */
+    /* Pill Toggle & QLD Chart Card */
     .mode-toggle {
       display: inline-flex; background: #F2F4F6; border-radius: 999px; padding: 3px; gap: 2px;
+      flex-shrink: 0;
     }
     .mode-btn {
       border: none; background: transparent; color: var(--sub);
@@ -149,20 +150,26 @@
     .metric-val { font-size: 22px; font-weight: 900; margin-top: 4px; letter-spacing: -0.5px; }
     .metric-foot { font-size: 11px; color: var(--muted); margin-top: 3px; }
 
-    /* Monthly Grid */
+    /* Monthly / Annual Unified Grid */
+    .returns-sub-row {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 8px; margin-bottom: 12px;
+    }
     .year-select {
       border: 1px solid var(--line); background: #F8F9FA; border-radius: 10px;
-      padding: 6px 10px; font-size: 13px; font-weight: 700; color: var(--text);
-      outline: none;
+      padding: 5px 9px; font-size: 12px; font-weight: 700; color: var(--text);
+      outline: none; flex-shrink: 0;
     }
     .year-stats {
-      display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
-      font-size: 12px; margin-bottom: 12px; color: var(--sub);
+      display: flex; flex-wrap: wrap; gap: 5px; align-items: center;
+      font-size: 12px; color: var(--sub);
     }
     .mini-pill {
       padding: 3px 8px; border-radius: 8px; font-size: 11px; font-weight: 700;
       background: #F2F4F6; color: var(--text);
     }
+    .mini-pill.up-bg { background: var(--red-soft); color: var(--red); }
+    .mini-pill.down-bg { background: var(--blue-soft); color: var(--blue); }
     .mini-pill.mdd { background: var(--blue-soft); color: var(--blue); }
     .month-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
     .month-tile {
@@ -378,7 +385,7 @@
         </div>
       </div>
 
-      <!-- 신규 QLD 차트 카드 -->
+      <!-- QLD 차트 카드 -->
       <div class="card" id="chartCard">
         <div class="card-title-row">
           <div class="card-title">QLD 차트</div>
@@ -421,14 +428,21 @@
         </div>
       </div>
 
+      <!-- 월간 / 연간 수익률 통합 카드 -->
       <div class="card">
         <div class="card-title-row">
-          <div class="card-title">연도별 월간 수익률</div>
+          <div class="card-title">수익률 한눈에 보기</div>
+          <div class="mode-toggle">
+            <button class="mode-btn active" data-returns-mode="monthly">월간</button>
+            <button class="mode-btn" data-returns-mode="annual">연간</button>
+          </div>
+        </div>
+        <div class="returns-sub-row">
+          <div class="year-stats" id="yearStats"></div>
           <select id="yearSelect" class="year-select"></select>
         </div>
-        <div class="year-stats" id="yearStats"></div>
         <div class="month-grid" id="monthGrid"></div>
-        <div class="tile-hint">원하는 달을 누르면 상승·하락 이유 AI 요약 팝업이 열립니다</div>
+        <div class="tile-hint" id="tileHint">원하는 달을 누르면 상승·하락 이유 AI 요약 팝업이 열립니다</div>
       </div>
     </section>
 
@@ -740,6 +754,7 @@
     let goalKrw = Number(localStorage.getItem(GOAL_KEY) || "100000000");
     let chartMode = "price";
     let chartPeriod = "1y";
+    let returnsMode = "monthly";
 
     const $ = (id) => document.getElementById(id);
 
@@ -861,10 +876,10 @@
       if (prevSel && years.includes(prevSel)) sel.value = prevSel;
       else if (years.length) sel.value = years[0];
 
-      renderMonthlyGrid(sel.value);
+      renderReturnsCard();
     }
 
-    // --- NEW: INTERACTIVE QLD / QQQ CHART ---
+    // --- INTERACTIVE QLD / QQQ CHART ---
     function renderChart() {
       const wrap = $("qldChartWrap");
       const readout = $("chartReadout");
@@ -1147,6 +1162,73 @@
       svg.addEventListener("pointerleave", reset);
     }
 
+    // --- UNIFIED MONTHLY / ANNUAL RETURNS CARD ---
+    function renderReturnsCard() {
+      const sel = $("yearSelect");
+      const hint = $("tileHint");
+      if (returnsMode === "annual") {
+        sel.style.display = "none";
+        hint.textContent = "연도를 누르면 해당 연도의 월간 수익률로 바로 이동합니다";
+        renderAnnualGrid();
+      } else {
+        sel.style.display = "block";
+        hint.textContent = "원하는 달을 누르면 상승·하락 이유 AI 요약 팝업이 열립니다";
+        renderMonthlyGrid(sel.value);
+      }
+    }
+
+    function renderAnnualGrid() {
+      const list = [...(appData.annual_returns || [])].sort((a, b) => Number(b.year) - Number(a.year));
+      const grid = $("monthGrid");
+      const stats = $("yearStats");
+      if (!list.length) {
+        stats.innerHTML = "";
+        grid.innerHTML = `<div class="empty-msg" style="grid-column:1/-1;">연간 데이터가 없습니다.</div>`;
+        return;
+      }
+
+      const upCnt = list.filter((x) => Number(x.return_pct) >= 0).length;
+      const downCnt = list.length - upCnt;
+      const maxRet = Math.max(...list.map((x) => Number(x.return_pct)));
+
+      stats.innerHTML = `
+        <span class="mini-pill up-bg">상승 ${upCnt}년</span>
+        <span class="mini-pill down-bg">하락 ${downCnt}년</span>
+        <span class="mini-pill">최고 ${fmtSignedPct(maxRet)}</span>
+      `;
+
+      grid.innerHTML = list.map((item) => {
+        const ret = Number(item.return_pct || 0);
+        const isUp = ret >= 0;
+        const mag = Math.min(1, Math.abs(ret) / 90);
+        const bg = isUp
+          ? `rgba(229, 57, 53, ${(0.08 + mag * 0.22).toFixed(2)})`
+          : `rgba(30, 136, 229, ${(0.08 + mag * 0.24).toFixed(2)})`;
+        const color = isUp ? "#C62828" : "#1565C0";
+        return `
+          <button class="month-tile has-data" data-jump-year="${item.year}" style="background:${bg};color:${color};">
+            <div class="m-name">${item.year}</div>
+            <div class="m-ret">${fmtSignedPct(ret)}</div>
+          </button>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-jump-year]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const y = btn.dataset.jumpYear;
+          const sel = $("yearSelect");
+          if ([...sel.options].some((o) => o.value === y)) {
+            sel.value = y;
+          }
+          returnsMode = "monthly";
+          document.querySelectorAll("[data-returns-mode]").forEach((b) => {
+            b.classList.toggle("active", b.dataset.returnsMode === "monthly");
+          });
+          renderReturnsCard();
+        });
+      });
+    }
+
     function renderMonthlyGrid(year) {
       const yObj = (appData.monthly_data || {})[year];
       const grid = $("monthGrid");
@@ -1163,7 +1245,7 @@
       stats.innerHTML = `
         <span class="mini-pill ${yr >= 0 ? "up" : "down"}">연간 ${fmtSignedPct(yr)}</span>
         <span class="mini-pill">월평균 ${fmtSignedPct(avg)}</span>
-        <span class="mini-pill mdd">최대하락(MDD) ${mdd.toFixed(1)}%</span>
+        <span class="mini-pill mdd">MDD ${mdd.toFixed(1)}%</span>
       `;
 
       let html = "";
@@ -1535,12 +1617,21 @@
       });
     });
 
-    document.querySelectorAll(".mode-btn").forEach((btn) => {
+    document.querySelectorAll("[data-mode]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".mode-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll("[data-mode]").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         chartMode = btn.dataset.mode;
         renderChart();
+      });
+    });
+
+    document.querySelectorAll("[data-returns-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-returns-mode]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        returnsMode = btn.dataset.returnsMode;
+        renderReturnsCard();
       });
     });
 
@@ -1553,7 +1644,7 @@
       });
     });
 
-    $("yearSelect").addEventListener("change", (e) => renderMonthlyGrid(e.target.value));
+    $("yearSelect").addEventListener("change", () => renderReturnsCard());
 
     ["simSeed", "simMonthly", "simYears", "simTaxToggle", "simInc", "simFx", "simRate"].forEach((id) => {
       $(id).addEventListener("input", runSimulation);
