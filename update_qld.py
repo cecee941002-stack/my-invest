@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import time
 import urllib.parse
 import xml.etree.ElementTree as ET
@@ -46,10 +47,70 @@ def fetch_news_headlines(year, month):
         return []
 
 
-def generate_ai_summary(api_key, year, month, ret_pct, is_ongoing):
+def find_available_models(api_key):
+    """현재 API 키에서 호출 가능한 최신 Gemini Flash 모델 목록 자동 탐색"""
+    candidates = []
+    try:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models?key={api_key}"
+        res = requests.get(url, timeout=15)
+        if res.status_code == 200:
+            for m in res.json().get("models", []):
+                name = m.get("name", "")
+                methods = m.get("supportedGenerationMethods", [])
+                lower = name.lower()
+                if "generateContent" in methods and "gemini" in lower:
+                    if any(x in lower for x in ["embedding", "imagen", "tts", "audio", "vision", "aqa", "1.0", "1.5"]):
+                        continue
+                    candidates.append(name)
+        else:
+            print(f"Model list fetch failed: {res.status_code} {res.text[:160]}")
+    except Exception as e:
+        print(f"Model list fetch error: {e}")
+
+    def score(name):
+        n = name.lower()
+        s = 0
+        if "flash" in n:
+            s += 100
+        if "lite" in n:
+            s += 20
+        if "preview" in n or "exp" in n:
+            s -= 10
+        for ver, pts in [("4.", 40), ("3.5", 35), ("3.0", 30), ("3-", 30), ("2.5", 25), ("2.0", 20)]:
+            if ver in n:
+                s += pts
+                break
+        return s
+
+    candidates.sort(key=score, reverse=True)
+
+    fallbacks = [
+        "models/gemini-2.5-flash-lite",
+        "models/gemini-2.5-flash",
+        "models/gemini-2.0-flash",
+        "models/gemini-flash-latest",
+    ]
+    for fb in fallbacks:
+        if fb not in candidates:
+            candidates.append(fb)
+    return candidates
+
+
+def extract_json_payload(text):
+    cleaned = text.strip()
+    cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned)
+    cleaned = re.sub(r"\s*```$", "", cleaned)
+    start = cleaned.find("{")
+    end = cleaned.rfind("}")
+    if start != -1 and end != -1 and end > start:
+        cleaned = cleaned[start : end + 1]
+    return json.loads(cleaned)
+
+
+def generate_ai_summary(api_key, model_candidates, year, month, ret_pct, is_ongoing):
     """Gemini API로 월별 상승/하락 원인 및 키워드 요약 생성"""
-    if not api_key:
-        return None
+    if not api_key or not model_candidates:
+        return None, None
 
     headlines = fetch_news_headlines(year, month)
     headlines_text = "\n".join(f"- {t}" for t in headlines) if headlines else "별도 헤드라인 없음"
@@ -70,7 +131,6 @@ def generate_ai_summary(api_key, year, month, ret_pct, is_ongoing):
 }}
 """.strip()
 
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key={api_key}"
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {
@@ -79,21 +139,29 @@ def generate_ai_summary(api_key, year, month, ret_pct, is_ongoing):
         },
     }
 
-    try:
-        res = requests.post(url, json=payload, timeout=25)
-        if res.status_code != 200:
-            print(f"Gemini API error ({year}-{month}): {res.status_code}")
-            return None
-        data = res.json()
-        text = data["candidates"][0]["content"]["parts"][0]["text"]
-        parsed = json.loads(text)
-        tags = parsed.get("tags", [])[:3]
-        summary = parsed.get("summary", "").strip()
-        if summary:
-            return {"tags": tags, "summary": summary}
-    except Exception as e:
-        print(f"AI summary parse error ({year}-{month}): {e}")
-    return None
+    for model_name in model_candidates[:6]:
+        url = f"https://generativelanguage.googleapis.com/v1beta/{model_name}:generateContent?key={api_key}"
+        try:
+            res = requests.post(url, json=payload, timeout=25)
+            if res.status_code != 200:
+                print(f"Gemini API error ({model_name}, {year}-{month}): {res.status_code} {res.text[:160]}")
+                continue
+            data = res.json()
+            parts = data["candidates"][0]["content"]["parts"]
+            text = ""
+            for part in parts:
+                if not part.get("thought") and "text" in part:
+                    text = part["text"]
+            if not text and parts:
+                text = parts[-1].get("text", "")
+            parsed = extract_json_payload(text)
+            tags = parsed.get("tags", [])[:3]
+            summary = parsed.get("summary", "").strip()
+            if summary:
+                return {"tags": tags, "summary": summary}, model_name
+        except Exception as e:
+            print(f"AI summary parse error ({model_name}, {year}-{month}): {e}")
+    return None, None
 
 
 def main():
@@ -115,7 +183,7 @@ def main():
         fx_rate = existing.get("fx_rate", 1400.0)
 
     # 3. 기본 지표 계산
-    latest_date = qldindex[-1]
+    latest_date = qld.index[-1]
     latest_price = round(float(qld["Close"].iloc[-1]), 2)
     prev_close = round(float(qld["Close"].iloc[-2]), 2) if len(qld) > 1 else latest_price
     change = round(latest_price - prev_close, 2)
@@ -126,7 +194,6 @@ def main():
     ath_date = ath_idx.strftime("%Y-%m-%d")
     drawdown_from_ath = round(((latest_price - ath_price) / ath_price) * 100, 2)
 
-    # 전체 기간 CAGR 및 MDD
     first_date = qld.index[0]
     first_price = float(qld["Close"].iloc[0])
     total_years_float = max((latest_date - first_date).days / 365.25, 0.1)
@@ -135,7 +202,6 @@ def main():
     cummax_all = qld["Close"].cummax()
     all_time_mdd = round(float(((qld["Close"] - cummax_all) / cummax_all * 100).min()), 1)
 
-    # 최근 10년 CAGR
     ten_years_ago = latest_date - timedelta(days=3652)
     qld_10y = qld[qld.index >= ten_years_ago]
     if len(qld_10y) > 1:
@@ -200,13 +266,12 @@ def main():
             tags = old_m.get("tags", [])
             summary = old_m.get("summary", "")
 
-            # 최근 연도(2017년 이후) 중 요약이 없거나, 진행 중이던 달이 마감된 경우 AI 생성 대상 등록
             needs_ai = (
                 y >= 2017
                 and (
                     not summary
                     or (old_m.get("is_ongoing") and not is_ongoing)
-                    or (is_ongoing and now_kst.weekday() == 0)  # 진행 중인 달은 매주 월요일 갱신
+                    or (is_ongoing and now_kst.weekday() == 0)
                 )
             )
             if needs_ai:
@@ -227,15 +292,26 @@ def main():
             "months": months_dict,
         }
 
-    # 5. AI 월별 요약 자동 채우기 (최신 달 우선, 1회 최대 8개씩 안전하게 처리)
+    # 5. AI 월별 요약 자동 채우기 (사용 가능한 모델 자동 선택)
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if api_key and ai_targets:
+        model_candidates = find_available_models(api_key)
+        print(f"Candidate Gemini models: {model_candidates[:5]}")
+        working_model = None
         ai_targets.sort(key=lambda x: (x[0], x[1]), reverse=True)
         for idx, (y, m, m_ret, is_ongoing) in enumerate(ai_targets[:MAX_AI_CALLS_PER_RUN]):
             if idx > 0:
                 time.sleep(2)
-            ai_res = generate_ai_summary(api_key, y, m, m_ret, is_ongoing)
+            active_list = (
+                [working_model] + [mc for mc in model_candidates if mc != working_model]
+                if working_model
+                else model_candidates
+            )
+            ai_res, used_model = generate_ai_summary(api_key, active_list, y, m, m_ret, is_ongoing)
             if ai_res:
+                if not working_model and used_model:
+                    working_model = used_model
+                    print(f"Using Gemini model: {working_model}")
                 monthly_data[str(y)]["months"][str(m)]["tags"] = ai_res["tags"]
                 monthly_data[str(y)]["months"][str(m)]["summary"] = ai_res["summary"]
 
