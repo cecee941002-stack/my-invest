@@ -164,6 +164,56 @@ def generate_ai_summary(api_key, model_candidates, year, month, ret_pct, is_ongo
     return None, None
 
 
+def downsample_rows(rows, max_points):
+    """기간 내 시작·끝·최고·최저점을 유지하면서 경량 샘플링"""
+    n = len(rows)
+    if n <= max_points:
+        return [[r[1], r[2], r[3]] for r in rows]
+    keep = {0, n - 1}
+    keep.add(min(range(n), key=lambda i: rows[i][2]))
+    keep.add(max(range(n), key=lambda i: rows[i][2]))
+    step = (n - 1) / (max_points - 1)
+    for k in range(max_points):
+        keep.add(min(n - 1, round(k * step)))
+    return [[rows[i][1], rows[i][2], rows[i][3]] for i in sorted(keep)]
+
+
+def build_chart_data(qld_df, latest_date):
+    """QLD와 QQQ 기간별 차트 시계열(1주·3달·1년·5년·전체) 생성"""
+    qqq_map = {}
+    try:
+        qqq = yf.Ticker("QQQ").history(period="max", auto_adjust=True)
+        if not qqq.empty:
+            qqq.index = qqq.index.tz_localize(None)
+            qqq = qqq.dropna(subset=["Close"])
+            for dt, val in qqq["Close"].items():
+                qqq_map[dt.strftime("%Y-%m-%d")] = round(float(val), 2)
+    except Exception as e:
+        print(f"QQQ fetch warning: {e}")
+
+    daily_rows = []
+    last_qqq = None
+    for dt, val in qld_df["Close"].items():
+        ds = dt.strftime("%Y-%m-%d")
+        q_val = qqq_map.get(ds)
+        if q_val is not None:
+            last_qqq = q_val
+        daily_rows.append((dt, ds, round(float(val), 2), last_qqq))
+
+    rows_1w = daily_rows[-6:]
+    rows_3m = [r for r in daily_rows if r[0] >= latest_date - timedelta(days=92)]
+    rows_1y = [r for r in daily_rows if r[0] >= latest_date - timedelta(days=366)]
+    rows_5y = [r for r in daily_rows if r[0] >= latest_date - timedelta(days=365 * 5 + 2)]
+
+    return {
+        "1w": downsample_rows(rows_1w, 10),
+        "3m": downsample_rows(rows_3m, 100),
+        "1y": downsample_rows(rows_1y, 260),
+        "5y": downsample_rows(rows_5y, 180),
+        "all": downsample_rows(daily_rows, 200),
+    }
+
+
 def main():
     existing = load_existing_data()
     existing_monthly = existing.get("monthly_data", {})
@@ -210,7 +260,10 @@ def main():
     else:
         cagr_10y = cagr_all
 
-    # 4. 연도별 & 월별 수익률 계산
+    # 4. 기간별 QLD + QQQ 차트 데이터 생성
+    chart_data = build_chart_data(qld, latest_date)
+
+    # 5. 연도별 & 월별 수익률 계산
     monthly_last = qld.groupby([qld.index.year, qld.index.month])["Close"].last()
     years = sorted(qld.index.year.unique().tolist())
 
@@ -292,7 +345,7 @@ def main():
             "months": months_dict,
         }
 
-    # 5. AI 월별 요약 자동 채우기 (사용 가능한 모델 자동 선택)
+    # 6. AI 월별 요약 자동 채우기 (사용 가능한 모델 자동 선택)
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if api_key and ai_targets:
         model_candidates = find_available_models(api_key)
@@ -332,6 +385,7 @@ def main():
         "years_count": round(total_years_float, 1),
         "positive_years": positive_years,
         "total_years": len(years),
+        "chart_data": chart_data,
         "annual_returns": annual_returns,
         "monthly_data": monthly_data,
     }
