@@ -24,6 +24,8 @@
       --blue: #1E88E5;
       --blue-soft: #E3F2FD;
       --slate: #5C6BC0;
+      --green: #059669;
+      --green-soft: #ECFDF5;
       --radius: 18px;
       --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     }
@@ -83,6 +85,15 @@
     .tab-section { display: none; }
     .tab-section.active { display: block; animation: fadeIn 0.18s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Sync Pill */
+    .sync-badge {
+      font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      background: #F2F4F6; color: var(--sub);
+    }
+    .sync-badge.ok { background: var(--green-soft); color: var(--green); }
+    .sync-badge.busy { background: var(--orange-soft); color: var(--orange); }
+    .sync-badge.err { background: var(--red-soft); color: var(--red); }
 
     /* Tab 1: Price & ATH */
     .price-main { font-size: 32px; font-weight: 900; letter-spacing: -0.8px; line-height: 1.15; }
@@ -319,7 +330,7 @@
     .modal-sheet {
       width: 100%; max-width: 480px; background: #fff;
       border-radius: 24px 24px 0 0; padding: 12px 20px 24px;
-      animation: slideUp 0.2s ease;
+      animation: slideUp 0.2s ease; max-height: 88vh; overflow-y: auto;
     }
     @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
     .sheet-handle { width: 38px; height: 4px; border-radius: 999px; background: #D1D6DB; margin: 0 auto 14px; }
@@ -594,7 +605,7 @@
       <div class="card">
         <div class="card-title-row">
           <div class="card-title">매수 기록 추가</div>
-          <div class="card-sub">내 기기에만 안전 저장</div>
+          <span class="sync-badge" id="syncBadge">구글 시트 연결 대기</span>
         </div>
         <div class="input-grid">
           <div class="field"><label>매수일</label><input type="date" id="recDate" /></div>
@@ -677,29 +688,36 @@
     </div>
   </div>
 
-  <!-- Settings & Backup Modal -->
+  <!-- Settings & Google Sheet Sync Modal -->
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal-sheet">
       <div class="sheet-handle"></div>
       <div class="sheet-head">
-        <span class="sheet-title">데이터 관리 및 정보</span>
+        <span class="sheet-title">구글 시트 자동 동기화 및 백업</span>
         <button class="close-x" id="closeSettingsModal">&times;</button>
       </div>
       <div class="summary-box" style="font-size:12px;">
-        <div><strong>최종 자동 업데이트:</strong> <span id="infoUpdatedAt">-</span></div>
+        <div><strong>최종 시세 업데이트:</strong> <span id="infoUpdatedAt">-</span></div>
         <div style="margin-top:4px;"><strong>기준 거래일:</strong> <span id="infoTradeDate">-</span></div>
-        <div style="margin-top:6px;color:var(--sub);">매수 기록은 내 기기 브라우저에만 저장됩니다. 기기 변경 전 아래 백업 기능으로 파일을 저장해 두세요.</div>
+        <div style="margin-top:8px;"><strong>Google Apps Script 웹 앱 URL</strong></div>
+        <input type="url" id="syncUrlInput" placeholder="https://script.google.com/macros/s/.../exec" style="width:100%;margin-top:5px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:12px;" />
+        <div style="margin-top:6px;color:var(--sub);">URL을 연결해 두면 브라우저 캐시를 지워도 구글 시트에서 매수 기록과 목표 자산을 자동으로 불러옵니다.</div>
       </div>
       <div style="display:grid;gap:8px;">
-        <button class="secondary-btn" id="exportBackupBtn">내 매수 기록 백업 파일 저장 (.json)</button>
-        <button class="secondary-btn" id="importBackupBtn">백업 파일 불러오기</button>
+        <button class="primary-btn" id="saveAndSyncBtn">URL 저장 및 구글 시트에서 불러오기</button>
+        <button class="secondary-btn" id="pushToSheetBtn">현재 기기 기록을 구글 시트에 덮어쓰기</button>
+        <button class="secondary-btn" id="exportBackupBtn">백업 파일 내려받기 (.json)</button>
+        <button class="secondary-btn" id="importBackupBtn">백업 파일 불러오기 (.json)</button>
         <input type="file" id="importFileInput" accept="application/json" style="display:none;" />
-        <button class="primary-btn" id="closeSettingsConfirm">닫기</button>
+        <button class="secondary-btn" id="closeSettingsConfirm">닫기</button>
       </div>
     </div>
   </div>
 
   <script>
+    // ★ 아래 따옴표 안에 Google Apps Script 웹 앱 URL을 넣어두면 캐시를 지워도 자동 연결됩니다 ★
+    const DEFAULT_SYNC_URL = "여기에_웹앱_URL_붙여넣기";
+
     const FALLBACK_DATA = {
       updated_at: "샘플 데이터",
       latest_trade_date: "2026-12-26",
@@ -747,6 +765,7 @@
 
     const STORE_KEY = "my_invest_qld_records_v1";
     const GOAL_KEY = "my_invest_qld_goal_v1";
+    const SYNC_URL_KEY = "my_invest_sync_url_v1";
     const PERIOD_LABELS = { "1w": "최근 1주", "3m": "최근 3달", "1y": "최근 1년", "5y": "최근 5년", "all": "전체 기간" };
 
     let appData = FALLBACK_DATA;
@@ -757,6 +776,80 @@
     let returnsMode = "monthly";
 
     const $ = (id) => document.getElementById(id);
+
+    function getSyncUrl() {
+      const saved = (localStorage.getItem(SYNC_URL_KEY) || "").trim();
+      if (saved.startsWith("https://")) return saved;
+      if (DEFAULT_SYNC_URL.startsWith("https://")) return DEFAULT_SYNC_URL.trim();
+      return "";
+    }
+
+    function setSyncStatus(state, text) {
+      const badge = $("syncBadge");
+      if (!badge) return;
+      badge.className = `sync-badge ${state}`;
+      badge.textContent = text;
+    }
+
+    async function pullFromSheet(quiet = false) {
+      const url = getSyncUrl();
+      if (!url) {
+        setSyncStatus("", "시트 미연결");
+        return false;
+      }
+      setSyncStatus("busy", "시트 동기화 중...");
+      try {
+        const res = await fetch(`${url}?action=load&t=${Date.now()}`);
+        const data = await res.json();
+        if (!data || !data.ok) throw new Error(data?.error || "응답 오류");
+
+        if (Array.isArray(data.records)) {
+          if (data.records.length > 0 || records.length === 0) {
+            records = data.records;
+            localStorage.setItem(STORE_KEY, JSON.stringify(records));
+          }
+        }
+        if (Number(data.goalKrw) > 0) {
+          goalKrw = Number(data.goalKrw);
+          localStorage.setItem(GOAL_KEY, String(goalKrw));
+        }
+
+        renderPortfolio();
+        renderChart();
+        runSimulation();
+        setSyncStatus("ok", "구글 시트 동기화됨");
+        if (!quiet) alert(`구글 시트에서 ${records.length}건의 기록을 불러왔습니다.`);
+        return true;
+      } catch (err) {
+        console.warn("Sheet load failed:", err);
+        setSyncStatus("err", "동기화 오류");
+        if (!quiet) alert("구글 시트 연결에 실패했습니다. 웹 앱 URL과 배포 권한('모든 사용자')을 확인해 주세요.");
+        return false;
+      }
+    }
+
+    async function pushToSheet(quiet = true) {
+      const url = getSyncUrl();
+      if (!url) return false;
+      setSyncStatus("busy", "시트 저장 중...");
+      try {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "save", records, goalKrw })
+        });
+        const data = await res.json();
+        if (!data || !data.ok) throw new Error(data?.error || "저장 오류");
+        setSyncStatus("ok", "구글 시트 저장됨");
+        if (!quiet) alert("현재 기기 기록을 구글 시트에 저장했습니다.");
+        return true;
+      } catch (err) {
+        console.warn("Sheet save failed:", err);
+        setSyncStatus("err", "시트 저장 실패");
+        if (!quiet) alert("구글 시트 저장에 실패했습니다. 웹 앱 URL을 확인해 주세요.");
+        return false;
+      }
+    }
 
     function fmtNum(n, dec = 0) {
       return Number(n || 0).toLocaleString("ko-KR", { minimumFractionDigits: dec, maximumFractionDigits: dec });
@@ -808,12 +901,14 @@
         console.warn("Using fallback data:", err);
       }
       initUI();
+      await pullFromSheet(true);
     }
 
     function initUI() {
       $("statusDate").textContent = appData.latest_trade_date || "자동 갱신";
       $("infoUpdatedAt").textContent = appData.updated_at || "-";
       $("infoTradeDate").textContent = appData.latest_trade_date || "-";
+      $("syncUrlInput").value = getSyncUrl();
 
       const fx = Number(appData.fx_rate || 1400);
       $("simFx").value = Math.min(1700, Math.max(1100, Math.round(fx / 10) * 10));
@@ -1557,6 +1652,7 @@
             localStorage.setItem(STORE_KEY, JSON.stringify(records));
             renderPortfolio();
             renderChart();
+            pushToSheet(true);
           });
         });
       }
@@ -1684,6 +1780,7 @@
       $("recShares").value = "";
       renderPortfolio();
       renderChart();
+      pushToSheet(true);
     });
 
     $("editGoalBtn").addEventListener("click", () => {
@@ -1694,6 +1791,7 @@
         localStorage.setItem(GOAL_KEY, String(goalKrw));
         renderPortfolio();
         runSimulation();
+        pushToSheet(true);
       }
     });
 
@@ -1706,10 +1804,34 @@
     $("monthModal").addEventListener("click", (e) => { if (e.target === $("monthModal")) closeMonth(); });
 
     const closeSettings = () => $("settingsModal").classList.remove("open");
-    $("openSettingsBtn").addEventListener("click", () => $("settingsModal").classList.add("open"));
+    $("openSettingsBtn").addEventListener("click", () => {
+      $("syncUrlInput").value = getSyncUrl();
+      $("settingsModal").classList.add("open");
+    });
     $("closeSettingsModal").addEventListener("click", closeSettings);
     $("closeSettingsConfirm").addEventListener("click", closeSettings);
     $("settingsModal").addEventListener("click", (e) => { if (e.target === $("settingsModal")) closeSettings(); });
+
+    $("saveAndSyncBtn").addEventListener("click", async () => {
+      const url = $("syncUrlInput").value.trim();
+      if (!url.startsWith("https://")) {
+        alert("올바른 Google Apps Script 웹 앱 URL(https://script.google.com/...)을 입력해 주세요.");
+        return;
+      }
+      localStorage.setItem(SYNC_URL_KEY, url);
+      const ok = await pullFromSheet(false);
+      if (ok) closeSettings();
+    });
+
+    $("pushToSheetBtn").addEventListener("click", async () => {
+      const url = $("syncUrlInput").value.trim();
+      if (!url.startsWith("https://")) {
+        alert("먼저 웹 앱 URL을 입력해 주세요.");
+        return;
+      }
+      localStorage.setItem(SYNC_URL_KEY, url);
+      await pushToSheet(false);
+    });
 
     $("exportBackupBtn").addEventListener("click", () => {
       const payload = { records, goalKrw, exportedAt: new Date().toISOString() };
@@ -1741,6 +1863,7 @@
           renderPortfolio();
           renderChart();
           runSimulation();
+          pushToSheet(true);
           alert("백업 데이터를 성공적으로 불러왔습니다.");
           closeSettings();
         } catch {
