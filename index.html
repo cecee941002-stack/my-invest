@@ -3,12 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#F8F9FA" />
+  <meta name="theme-color" content="#FF6B00" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="나의 투자" />
   <title>나의 투자 · QLD</title>
+  <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23FF6B00'/%3E%3Cpath d='M22 68 L42 48 L56 60 L78 32 M62 32 L78 32 L78 48' fill='none' stroke='white' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23FF6B00'/%3E%3Cpath d='M22 68 L42 48 L56 60 L78 32 M62 32 L78 32 L78 48' fill='none' stroke='white' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #F5F6F8;
@@ -716,7 +719,7 @@
 
   <script>
     // ★ 아래 따옴표 안에 Google Apps Script 웹 앱 URL을 넣어두면 캐시를 지워도 자동 연결됩니다 ★
-    const DEFAULT_SYNC_URL = "https://script.google.com/macros/s/AKfycbwRzpz-wZthIFfK73HPBqzdeEgxRn9KZPlvN4rnzkzAS7lcbuFGoc5Vll9i99-R3TMl/exec";
+    const DEFAULT_SYNC_URL = "여기에_웹앱_URL_붙여넣기";
 
     const FALLBACK_DATA = {
       updated_at: "샘플 데이터",
@@ -1873,6 +1876,12 @@
       reader.readAsText(file);
       e.target.value = "";
     });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
 
     loadLiveData();
   </script>
